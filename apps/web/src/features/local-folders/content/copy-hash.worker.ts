@@ -1,4 +1,4 @@
-import { organizationExcerpt } from "../../../shared/organization-candidates";
+import { organizationExcerpt, organizationOutline } from "../../../shared/organization-candidates";
 import { findTextEvidence, type FindQuery } from "../search/documents/document-find";
 import { extractPdfText } from "./pdf/pdf-text";
 import { createOcrReader } from "./ocr/ocr-text";
@@ -140,6 +140,7 @@ self.onmessage = async (
       sha256,
       size,
       excerpt,
+      ...(/\.md$/iu.test(file.name) ? { outline: organizationOutline(text) } : {}),
       excerptHash,
       fullText: text,
       cacheHit,

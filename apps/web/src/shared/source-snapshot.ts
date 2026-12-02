@@ -18,6 +18,7 @@ export type SnapshotDocument = Readonly<{
   name: string;
   path: readonly string[];
   excerpt: string;
+  outline?: string;
   excerptHash: string;
   sha256: string;
   size: number;

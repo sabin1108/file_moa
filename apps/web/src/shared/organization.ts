@@ -54,6 +54,7 @@ export type OrganizationDocument = Readonly<{
   id: string;
   name: string;
   excerpt: string;
+  outline?: string;
   sourcePath: readonly string[];
 }>;
 

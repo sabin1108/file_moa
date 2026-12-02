@@ -77,6 +77,13 @@ function directory(name: string, entries: Record<string, File | FolderHandle>): 
 afterEach(() => { vi.restoreAllMocks(); vi.clearAllMocks(); });
 
 describe("read-only TXT/MD organization snapshot", () => {
+  it("ORG-READ-01 retains auxiliary title context without copying the full body to the snapshot", async () => {
+    const f = fakeRuntime();
+    f.reader.readText.mockResolvedValue({ sha256: "a".repeat(64), excerptHash: "b".repeat(64), size: 3, excerpt: "abc", outline: "## 현재 규칙", fullText: "private full text" });
+    const result = await scanWithRuntime(f.runtime, directory("자료", { "a.md": new File(["abc"], "a.md") }), { kind: "all" }, "정책", () => {});
+    expect(result.documents[0]).toMatchObject({ excerpt: "abc", outline: "## 현재 규칙" });
+    expect(result.documents[0]).not.toHaveProperty("fullText");
+  });
   it.each(["retain", "retainSemantic"] as const)("runtime keeps a complete result after %s fails", async method => {
     const f = fakeRuntime();
     f.index[method].mockRejectedValue(new Error("storage"));

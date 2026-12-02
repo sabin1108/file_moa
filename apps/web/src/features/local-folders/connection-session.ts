@@ -1195,6 +1195,8 @@ export class FolderConnectionSession {
         ||
         actual.excerpt !== expected.excerpt
         ||
+        (actual.outline ?? "") !== (expected.outline ?? "")
+        ||
         actual.size !== expected.size
         ||
         actual.lastModified !== expected.lastModified

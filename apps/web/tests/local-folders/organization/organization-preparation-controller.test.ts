@@ -26,6 +26,18 @@ function snapshot(complete = true): SourceSnapshot {
 }
 
 describe("local organization preparation and consent", () => {
+  it("ORG-READ-03 refuses an auxiliary heading change after consent", async () => {
+    const document = { ...snapshot().documents[0], outline: "## 확인한 제목" };
+    const controller = new OrganizationPreparationController(vi.fn(async () => ({ ...snapshot(), documents: [document] })), vi.fn());
+    controller.update({ request: "읽을 자료 정리", scope: { kind: "all" } });
+    await controller.prepare();
+    controller.consent(true);
+    expect(controller.getSnapshot().consentKey).toBeTruthy();
+    document.outline = "## 확인하지 않은 제목";
+    const action = vi.fn();
+    await controller.send(action);
+    expect(action).not.toHaveBeenCalled();
+  });
   it("asks for scope before reading and keeps reference/destination independent", async () => {
     const read = vi.fn(async () => snapshot());
     const controller = new OrganizationPreparationController(read, vi.fn());

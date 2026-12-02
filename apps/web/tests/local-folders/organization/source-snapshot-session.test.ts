@@ -93,7 +93,7 @@ describe("organization snapshot owning connection", () => {
     expect(scan.mock.calls.at(-1)?.[2]).toEqual({ kind: "selected", entries: [{ path: ["a.md"], kind: "file" }] });
   });
 
-  it.each(["sha256", "excerptHash", "excerpt", "lastModified", "missing", "partial"])("rejects changed %s even with the same size", async change => {
+  it.each(["sha256", "excerptHash", "excerpt", "outline", "lastModified", "missing", "partial"])("rejects changed %s even with the same size", async change => {
     const current = await session();
     const document = {
       id: "document-1",
@@ -105,13 +105,14 @@ describe("organization snapshot owning connection", () => {
       excerpt: "abc",
       excerptHash: "b".repeat(64)
     };
-    const changed = { ...document };
+    const changed = { ...document, outline: undefined as string | undefined };
 
     if (change === "sha256") changed.sha256 = "c".repeat(64);
 
     if (change === "excerptHash") changed.excerptHash = "c".repeat(64);
 
     if (change === "excerpt") changed.excerpt = "abd";
+    if (change === "outline") changed.outline = "## 바뀐 제목";
 
     if (change === "lastModified") changed.lastModified++;
 

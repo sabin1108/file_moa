@@ -307,6 +307,7 @@ export async function readSourceSnapshot(
           size: content.size,
           excerpt: content.excerpt,
           excerptHash: content.excerptHash,
+          ...(content.outline !== undefined ? { outline: content.outline } : {}),
           ...(content.pdf ? { pdf: content.pdf } : {}),
           ...(content.ocr ? { ocr: content.ocr } : {}),
           id: `document-${documents.length + 1}`,

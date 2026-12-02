@@ -14,6 +14,7 @@ export function OrganizationDocumentsView({
   pending,
   onToggle,
   showVersionDetails = true,
+  showOutline = false,
 }: {
   documents: readonly SnapshotDocument[];
   selectedIds: readonly string[];
@@ -21,6 +22,7 @@ export function OrganizationDocumentsView({
   pending: boolean;
   onToggle: (id: string) => void;
   showVersionDetails?: boolean;
+  showOutline?: boolean;
 }) {
   const [previewId, setPreviewId] = useState<string | null>(null);
 
@@ -54,6 +56,10 @@ export function OrganizationDocumentsView({
                 <pre>
                   {document.excerpt || "(빈 문서)"}
                 </pre>
+                {showOutline && document.outline && <>
+                  <h4>문서 제목 발췌 · 일부 제목만 포함</h4>
+                  <pre>{document.outline}</pre>
+                </>}
                 {showVersionDetails && <details>
                   <summary>원본 버전 정보</summary>
                   <p>

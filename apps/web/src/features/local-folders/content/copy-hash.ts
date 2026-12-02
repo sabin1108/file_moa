@@ -6,12 +6,14 @@ import {
 import { readOcrEnabled } from "./ocr/ocr-preferences";
 import { isOcrDetails, OCR_LIMITS } from "./ocr/ocr-image";
 import type { FindSource } from "../search/documents/document-field-match";
+import { isOrganizationOutline } from "../../../shared/organization-candidates";
 import { isTextCacheMetadata, type CachedText, type TextCacheMetadata } from "./text-cache";
 
 export type TextFileSnapshot = Readonly<{
   sha256: string;
   size: number;
   excerpt: string;
+  outline?: string;
   excerptHash: string;
   finding?: FindEvidence | null;
   pdf?: Readonly<{
@@ -120,6 +122,8 @@ export function createCopyHasher(signal?: AbortSignal) {
             settle(new Error("hash-read-failed"));
           } else if ("ocr" in data && !isOcrDetails(data.ocr)) {
             settle(new Error("hash-read-failed"));
+          } else if ("outline" in data && (!/\.md$/iu.test(file.name) || !isOrganizationOutline(data.outline))) {
+            settle(new Error("hash-read-failed"));
           } else if (("cacheMetadata" in data && !isTextCacheMetadata(data.cacheMetadata))
             || ("cacheHit" in data && typeof data.cacheHit !== "boolean")) {
             settle(new Error("hash-read-failed"));
@@ -152,6 +156,7 @@ export function createCopyHasher(signal?: AbortSignal) {
               size: file.size,
               excerpt: data.excerpt,
               excerptHash: data.excerptHash,
+              ...("outline" in data ? { outline: data.outline as string } : {}),
               ...("pdf" in data && data.pdf && typeof data.pdf === "object"
                 ? {
                   pdf: data.pdf as {

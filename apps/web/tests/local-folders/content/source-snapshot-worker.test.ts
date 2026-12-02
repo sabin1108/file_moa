@@ -44,6 +44,21 @@ async function worker() {
 }
 
 describe("shared hash and text snapshot Worker", () => {
+  it("ORG-READ-01 returns bounded title context separately from literal evidence", async () => {
+    const self = await worker();
+    const text = "# 정책 안내\n" + "지난 작업 결과\n".repeat(200) + "## 현재 규칙\n실제 지침입니다.";
+    const file = new File([text], "policy.md");
+    await self.onmessage!({ data: { file, instruction: "정책 안내" } });
+    const response = self.postMessage.mock.calls[0][0];
+    expect(response.outline).toBe("# 정책 안내\n## 현재 규칙");
+    expect(response.excerpt).not.toContain("## 현재 규칙");
+    expect(text).toContain(response.excerpt);
+  });
+  it("ORG-READ-01 does not broaden TXT transmission to Markdown title metadata", async () => {
+    const self = await worker();
+    await self.onmessage!({ data: { file: new File(["# 개인 메모\n본문"], "note.txt"), instruction: "읽을 자료" } });
+    expect(self.postMessage.mock.calls[0][0]).not.toHaveProperty("outline");
+  });
   it("CACHE-002 reuses validated text after hashing bytes and regenerates the current question excerpt", async () => {
     const self = await worker();
     const text = "AlphaEvidence " + "중립 문장 ".repeat(400) + " BetaEvidence";

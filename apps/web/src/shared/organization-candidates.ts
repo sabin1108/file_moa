@@ -4,6 +4,39 @@ type Candidate = Readonly<{
   excerpt: string
 }>;
 
+export const ORGANIZATION_OUTLINE_CHARACTERS = 800;
+
+export function isOrganizationOutline(value: unknown): value is string {
+  return typeof value === "string" && value.length <= ORGANIZATION_OUTLINE_CHARACTERS && !value.includes("\r")
+    && (value === "" || value.split("\n").every(line => line === line.trim() && /^#{1,6}(?:[ \t]+|$)/u.test(line)));
+}
+
+/** Partial Markdown headings for orientation; literal evidence remains in excerpt. */
+export function organizationOutline(text: string): string {
+  const headings: string[] = [];
+  let length = 0;
+  let fence: { character: string; length: number } | null = null;
+  for (const line of text.split(/\r?\n/u)) {
+    const marker = line.match(/^ {0,3}(?:(?:[-+*]|\d+[.)])[ \t]+)?(`{3,}|~{3,})(.*)$/u);
+    if (fence) {
+      const closing = line.match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/u);
+      if (closing && closing[1][0] === fence.character && closing[1].length >= fence.length) fence = null;
+      continue;
+    }
+    if (marker && !(marker[1][0] === "`" && marker[2].includes("`"))) {
+      fence = { character: marker[1][0], length: marker[1].length };
+      continue;
+    }
+    if (!/^#{1,6}(?:[ \t]+|$)/u.test(line)) continue;
+    const heading = line.trim();
+    const cost = heading.length + (headings.length ? 1 : 0);
+    if (length + cost > ORGANIZATION_OUTLINE_CHARACTERS) continue;
+    headings.push(heading);
+    length += cost;
+  }
+  return headings.join("\n");
+}
+
 // This only bounds provider input; the AI still decides relevance and must quote the body.
 
 function organizationTerms(instruction: string) {

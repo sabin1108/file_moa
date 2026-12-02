@@ -73,6 +73,41 @@ beforeEach(() => {
 });
 
 describe("authenticated local excerpt boundary", () => {
+  it("ORG-READ-02 transmits bounded outline separately from literal evidence candidates", async () => {
+    const value = input();
+    const outlined = { ...value, documents: value.documents.map(d => ({ ...d, outline: "## 현재 규칙" })) };
+    expect(await organizeLive(outlined, "http://127.0.0.1:3034")).toMatchObject({ ok: true });
+    const document = JSON.parse(generate.mock.calls[0][0].input).documents[0];
+    expect(document.outline).toBe("## 현재 규칙");
+    expect(document.evidenceOptions).not.toContain("## 현재 규칙");
+  });
+  it("ORG-READ-02 holds an outline-only quote instead of making it executable evidence", async () => {
+    const value = input();
+    const outline = "## 현재 규칙의 별도 제목";
+    generate.mockResolvedValueOnce({ model: "fixture", usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 }, value: {
+      summary: "읽기 제안", matches: [{ documentId: "document-1", destination: ["읽을 문서"], evidence: outline, date: null }], held: [], questions: [],
+    } });
+    expect(await organizeLive({ ...value, documents: value.documents.map(d => ({ ...d, outline })) }, "http://127.0.0.1:3034")).toMatchObject({ ok: true, organization: { matches: [], held: [{ documentId: "document-1" }] } });
+  });
+  it.each([42, "a".repeat(801), "plain body", "## 제목\r\n## 다음"])("ORG-READ-03 rejects malformed outline before usage reservation", async outline => {
+    const value = input();
+    expect(await organizeLive({ ...value, documents: value.documents.map(d => ({ ...d, outline })) }, "http://127.0.0.1:3034")).toEqual({ ok: false, code: "input" });
+    expect(reserve).not.toHaveBeenCalled();
+  });
+  it("ORG-READ-03 rejects title context attached to non-Markdown files", async () => {
+    const value = input();
+    expect(await organizeLive({ ...value, documents: value.documents.map(d => ({ ...d, name: "memo.txt", path: ["memo.txt"], outline: "## 제목" })) }, "http://127.0.0.1:3034")).toEqual({ ok: false, code: "input" });
+    expect(reserve).not.toHaveBeenCalled();
+  });
+  it("ORG-READ-03 includes title context in the aggregate transport budget", async () => {
+    const value = input();
+    const documents = Array.from({ length: 26 }, (_, i) => {
+      const excerpt = "a".repeat(1200); const name = `${i}.md`;
+      return { ...value.documents[0], id: `document-${i + 1}`, name, path: [name], size: 3000, excerpt, excerptHash: createHash("sha256").update(excerpt).digest("hex"), outline: "# " + "b".repeat(798) };
+    });
+    expect(await organizeLive({ ...value, documents }, "http://127.0.0.1:3034")).toEqual({ ok: false, code: "input" });
+    expect(reserve).not.toHaveBeenCalled();
+  });
   it("keeps a contradictory match/hold as a review question instead of executing it or rejecting every file", async () => {
     generate.mockResolvedValueOnce({ model: "fixture", usage: { inputTokens: 10, outputTokens: 10, totalTokens: 20 }, value: {
       summary: "검토 제안", matches: [{ documentId: "document-1", destination: ["성능"], evidence: excerpt, date: null }],

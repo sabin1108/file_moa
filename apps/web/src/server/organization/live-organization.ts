@@ -1,4 +1,5 @@
 import "server-only";
+import { isOrganizationOutline, ORGANIZATION_OUTLINE_CHARACTERS } from "../../shared/organization-candidates";
 import { liveAiRules } from "../ai/ai-quota";
 import { createHash } from "node:crypto";
 import { z } from "zod";
@@ -87,6 +88,7 @@ const inputSchema = z.strictObject({
         name: segment.refine(name => /\.(txt|md|pdf|png|jpe?g)$/iu.test(name)),
         path: path.min(1),
         excerpt: z.string().max(1200),
+        outline: z.string().max(ORGANIZATION_OUTLINE_CHARACTERS).refine(isOrganizationOutline).optional(),
         excerptHash: hash,
         sha256: hash,
         size: z
@@ -97,7 +99,7 @@ const inputSchema = z.strictObject({
         lastModified: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
         pdf: z.strictObject({ pages: z.number().int().positive().max(1000000), complete: z.boolean() }).optional(),
         ocr: z.strictObject({ pages: z.number().int().positive().max(3), complete: z.boolean() }).optional(),
-      })
+      }).refine(document => document.outline === undefined || /\.md$/iu.test(document.name))
     )
     .min(1)
     .max(LIVE_ORGANIZATION_LIMITS.documents)
@@ -213,7 +215,7 @@ export async function organizeLive(
       return { ok: false, code: "input" };
     }
 
-    if (input.documents.reduce((sum, document) => sum + document.excerpt.length, 0) > LIVE_ORGANIZATION_LIMITS.excerptCharacters)
+    if (input.documents.reduce((sum, document) => sum + document.excerpt.length + (document.outline?.length ?? 0), 0) > LIVE_ORGANIZATION_LIMITS.excerptCharacters)
       return { ok: false, code: "input" };
 
     const provider = requireAiProvider(expectedProvider);
@@ -283,6 +285,7 @@ export async function organizeLive(
         id: document.id,
         name: document.name,
         excerpt: document.excerpt,
+        ...(document.outline !== undefined ? { outline: document.outline } : {}),
         sourcePath: document.path.slice(0, -1)
       }))
     };

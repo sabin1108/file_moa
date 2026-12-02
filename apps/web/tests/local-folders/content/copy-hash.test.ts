@@ -26,6 +26,22 @@ afterEach(() => {
 });
 
 describe("copy hash Worker lifetime", () => {
+  it("ORG-READ-01 preserves validated title context in the Worker result", async () => {
+    vi.stubGlobal("Worker", TestWorker);
+    const hasher = createCopyHasher();
+    const pending = hasher.readText(new File(["abc"], "note.md"), "abc");
+    TestWorker.instances[0].onmessage!({ data: { sha256: "a".repeat(64), size: 3, excerpt: "abc", excerptHash: "b".repeat(64), outline: "## 제목" } });
+    await expect(pending).resolves.toMatchObject({ outline: "## 제목" });
+    hasher.dispose();
+  });
+  it.each([42, "a".repeat(801), "plain body", "## 제목\r\n## 다음"])("ORG-READ-01 rejects malformed outline metadata", async outline => {
+    vi.stubGlobal("Worker", TestWorker);
+    const hasher = createCopyHasher();
+    const pending = hasher.readText(new File(["abc"], "note.md"), "abc");
+    const rejected = expect(pending).rejects.toThrow("hash-read-failed");
+    TestWorker.instances[0].onmessage!({ data: { sha256: "a".repeat(64), size: 3, excerpt: "abc", excerptHash: "b".repeat(64), outline } });
+    await rejected;
+  });
   it("RAG-S04 refuses missing or invented plan relevance in Worker responses", async () => {
     vi.stubGlobal("Worker", TestWorker);
     const find = confirmFindQuery(inferFindRequest("가온센터 이력서 찾아줘"), false, 2026);

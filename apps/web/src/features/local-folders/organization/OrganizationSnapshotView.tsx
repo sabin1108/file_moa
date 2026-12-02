@@ -12,7 +12,7 @@ import styles from "./organization-preparation.module.css";
 import type { LiveOrganizationAction } from "../../../shared/live-organization";
 import { actionClasses } from "../../../components/ui/action-classes";
 import { hasUnansweredReview } from "../../../shared/live-organization-review";
-import { LIVE_ORGANIZATION_LIMITS, organizationBatches, organizationSelectionIssue } from "../../../shared/live-organization-limits";
+import { LIVE_ORGANIZATION_LIMITS, organizationBatches, organizationSelectionIssue, organizationTextLength } from "../../../shared/live-organization-limits";
 import { AI_DAILY_LIMITS } from "../../../shared/ai-daily-limits";
 import { SelectionWorkspaceDialog } from "../destination-picker/SelectionWorkspaceDialog";
 
@@ -81,8 +81,8 @@ export function OrganizationSnapshotView({
       <div>
         <button type="button" data-organization-select-documents className={actionClasses("secondary")} disabled={pending} onClick={() => setSelecting(true)}>자료 선택 · {state.selectedIds.length} / {snapshot.documents.length}개 · 발췌 확인</button>
         <p>
-          {providerLabel}에 선택한 파일의 이름·상대 경로·발췌와 정리 조건을
-          보냅니다. 선택한 발췌 {documents.reduce((sum, document) => sum + document.excerpt.length, 0).toLocaleString()}자 · 최대 {organizationBatches(documents).length}개 묶음으로 나눠 분석합니다. 짧은 문서는 전체 내용이 포함될 수 있습니다.
+          {providerLabel}에 선택한 파일의 이름·상대 경로·본문 발췌·제목 발췌와 정리 조건을
+          보냅니다. 발췌 합계 {documents.reduce((sum, document) => sum + organizationTextLength(document), 0).toLocaleString()}자 · 최대 {organizationBatches(documents).length}개 묶음으로 나눠 분석합니다. 제목은 일부만 포함되며, 짧은 문서는 전체 본문이 포함될 수 있습니다.
         </p>
         {!snapshot.complete
           && (
@@ -141,7 +141,7 @@ export function OrganizationSnapshotView({
               controller.consent(event.target.checked);
             }}
           />
-          선택 자료의 발췌와 정리 조건을 외부 AI 전송 대상으로 확인했습니다.
+          선택 자료의 본문·제목 발췌와 정리 조건을 외부 AI 전송 대상으로 확인했습니다.
         </label>
         {organizeAction
           && (
@@ -169,6 +169,7 @@ export function OrganizationSnapshotView({
         {selecting && <SelectionWorkspaceDialog title="정리할 자료 선택 · 발췌 확인" onClose={() => setSelecting(false)}><section data-source-excerpts aria-label="전송할 파일 선택">
           <h4>자료 선택 · {state.selectedIds.length} / {snapshot.documents.length}개</h4>
           <OrganizationDocumentsView
+            showOutline
             documents={snapshot.documents}
             selectedIds={state.selectedIds}
             candidateIds={state.candidateIds}

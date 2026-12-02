@@ -546,6 +546,7 @@ export class OrganizationPreparationController {
         document.path,
         document.sha256,
         document.excerptHash,
+        document.outline ?? "",
       ]);
 
     return JSON.stringify([

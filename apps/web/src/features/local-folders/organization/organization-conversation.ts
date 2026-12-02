@@ -20,6 +20,6 @@ export function organizationConversationPrompt(state: OrganizationPreparationSta
   if (state.questions.length && !state.reviewConfirmed) return { title: "이 자료는 어떻게 정할까요?", text: `확인할 자료 ${new Set(state.questions.map(question => question.documentId)).size}개예요. 모두 같은 기준으로 답하거나 파일 이름을 붙여 따로 지정할 수 있어요.`, example: "모두 영어 폴더로 또는 memo.md는 이번 정리에서 제외" };
   if (state.result && !state.result.organization.held.length) return { title: "변경 계획을 함께 볼까요?", text: "작은 구조 미리보기에서 도착 위치를 확인하세요. 조건을 바꾸려면 채팅으로 알려 주세요. 원본 변경은 마지막 검사와 실행 승인 후에 진행합니다.", example: "기준은 본문 언어별로 바꿔줘" };
   if (state.snapshot && !state.snapshot.complete && !state.partialAccepted) return { title: "일부 자료를 읽지 못했어요", text: "읽지 못한 자료를 확인한 뒤, 준비된 일부 자료만 사용할지 정해 주세요.", example: "확인한 일부 자료만 사용할게" };
-  if (state.snapshot) return { title: `자료 ${state.selectedIds.length}개를 준비했어요`, text: `${provider}에 선택한 파일 이름·상대 경로·발췌와 정리 조건을 보냅니다. 짧은 문서는 전체 내용이 발췌에 포함될 수 있어요. ‘다음’만으로는 전송하지 않습니다.`, example: "전송에 동의해" };
+  if (state.snapshot) return { title: `자료 ${state.selectedIds.length}개를 준비했어요`, text: `${provider}에 선택한 파일 이름·상대 경로·본문과 제목의 발췌·정리 조건을 보냅니다. 문서 전체나 완전한 목차는 아닙니다. 짧은 문서는 전체 본문이 포함될 수 있어요. ‘다음’만으로는 전송하지 않습니다.`, example: "전송에 동의해" };
   return { title: "정리할 내용을 알려 주세요", text: "어떤 자료를 어떻게 정리할지 대화로 하나씩 정해 볼게요.", example: "현재 폴더를 주제별로 정리하고 싶어" };
 }
