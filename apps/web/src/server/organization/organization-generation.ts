@@ -9,7 +9,6 @@ import type { AiGenerationProfile } from "../ai/ai-models";
 
 export async function generateOrganization(request: OrganizationRequest, signal: AbortSignal, provider: AiProvider = requireAiProvider(), limits = { inputTokens: 8192, outputTokens: 3200 }, profile: AiGenerationProfile = "default", onText?: (text: string) => void) {
   const documents = request.documents.map(document => ({ ...document, evidenceOptions: (document.excerpt.match(/[^\r\n]{1,160}/gu) ?? []).map(part => part.trim()).filter(part => part.length >= 8 && part.length <= 180) }));
-  const evidenceOptions = [...new Set(documents.flatMap(document => document.evidenceOptions))];
 
   return generateAiJson(
     {
@@ -80,7 +79,7 @@ export async function generateOrganization(request: OrganizationRequest, signal:
               properties: {
                 documentId: { type: "string", enum: request.documents.map(document => document.id) },
                 destination: { type: "array", minItems: 1, maxItems: 4, items: { type: "string", minLength: 1, maxLength: 64 } },
-                evidence: { type: "string", minLength: 8, maxLength: 180, ...(evidenceOptions.length ? { enum: evidenceOptions } : {}) },
+                evidence: { type: "string", minLength: 8, maxLength: 180 },
                 date: { type: ["string", "null"] }
               }
             }

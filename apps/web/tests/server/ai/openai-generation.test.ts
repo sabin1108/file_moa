@@ -42,6 +42,16 @@ afterEach(() => {
 });
 
 describe("OpenAI provider boundary", () => {
+  it("classifies rejected streaming requests before opening the stream", async () => {
+    const log = vi.spyOn(console, "info").mockImplementation(() => {});
+    fetchMock.mockReset().mockResolvedValueOnce(Response.json({ input_tokens: 100 }))
+      .mockResolvedValueOnce(Response.json({ error: { type: "invalid_request_error", code: "invalid_json_schema", param: "text.format.schema" } }, { status: 400 }));
+    await expect(generateOpenAiJson(request, AbortSignal.timeout(1000), { inputTokens: 8192 }, "default", vi.fn()))
+      .rejects.toMatchObject({ code: "unavailable", reason: "configuration" });
+    expect(log).toHaveBeenCalledWith("AI provider request rejected.", expect.objectContaining({ operation: "generation", status: 400, code: "invalid_json_schema" }));
+    log.mockRestore();
+  });
+
   it("uses the server-owned demo quality profile for both token counting and generation", async () => {
     await generateOpenAiJson(request, AbortSignal.timeout(1000), { inputTokens: 24000 }, "demo");
     const [count, generation] = fetchMock.mock.calls.map(call => JSON.parse(call[1].body));

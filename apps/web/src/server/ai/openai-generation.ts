@@ -63,8 +63,9 @@ export async function generateOpenAiJson(
       throw new SampleAiError("unavailable", "network");
     });
 
-    if (path === "responses" && onText) return readJsonGenerationStream(response, signal, "openai", onText);
-    return readProviderJson(response, path === "responses" ? Math.max(65_536, Math.min(262_144, request.outputTokens * 32)) : 65_536);
+    if (response.ok && path === "responses" && onText) return readJsonGenerationStream(response, signal, "openai", onText);
+    return readProviderJson(response, path === "responses" ? Math.max(65_536, Math.min(262_144, request.outputTokens * 32)) : 65_536,
+      { provider: "openai", operation: path === "responses" ? "generation" : "input_tokens" });
   };
   const count = z.object({ input_tokens: z.number().int().nonnegative() }).parse(
     await call("responses/input_tokens", input),

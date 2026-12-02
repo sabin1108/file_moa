@@ -57,8 +57,32 @@ export function requireAiProvider(expected: unknown = getAiProvider()): AiProvid
   return configured;
 }
 
-export async function readProviderJson(response: Response, maximumBytes = 65_536): Promise<unknown> {
+export async function readProviderJson(response: Response, maximumBytes = 65_536,
+  diagnostic?: { provider: AiProvider; operation: "input_tokens" | "generation" }): Promise<unknown> {
   if (!response.ok) {
+    if (diagnostic) {
+      const value = await readProviderJson(new Response(response.body), 8192).catch(error => {
+        if (error instanceof Error && ["AbortError", "TimeoutError"].includes(error.name)) throw error;
+        return null;
+      });
+      const error = value && typeof value === "object" && "error" in value ? value.error : null;
+      const tags = error && typeof error === "object" ? error as Record<string, unknown> : {};
+      const safeTag = (name: string, value: unknown) => {
+        if (typeof value !== "string") return undefined;
+        if (name === "requestId") return /^req_[a-zA-Z0-9_-]{1,100}$/u.test(value) ? value : undefined;
+        if (name === "param") return /^(model|input|instructions|text\.format(?:\.schema)?|reasoning\.effort|max_output_tokens)$/u.test(value) ? value : undefined;
+        const known = name === "type"
+          ? ["invalid_request_error", "authentication_error", "permission_error", "rate_limit_error", "server_error", "not_found_error"]
+          : ["invalid_json_schema", "invalid_value", "unsupported_parameter", "model_not_found", "context_length_exceeded", "invalid_api_key", "rate_limit_exceeded", "insufficient_quota"];
+        return known.includes(value) ? value : undefined;
+      };
+      const details = Object.fromEntries(Object.entries({ type: tags.type, code: tags.code, param: tags.param,
+        requestId: response.headers.get("x-request-id") }).flatMap(([name, value]) => {
+        const safe = safeTag(name, value);
+        return safe ? [[name, safe]] : [];
+      }));
+      console.info("AI provider request rejected.", { ...diagnostic, status: response.status, ...details });
+    }
     await response.body?.cancel().catch(() => undefined);
 
     throw new SampleAiError(response.status === 429 ? "limit" : "unavailable", response.status === 429 ? undefined : [401, 403].includes(response.status) ? "authorization" : [400, 404].includes(response.status) ? "configuration" : "upstream");

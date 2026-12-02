@@ -76,6 +76,26 @@ afterEach(() => {
 });
 
 describe("OpenAI organization composition with synthetic transport, identity and quota", () => {
+  it("keeps quoted source evidence in data instead of a structured-output string enum", async () => {
+    const value = input();
+    value.documents[0].excerpt = '백엔드 코드: const role = "admin"; 원문을 그대로 확인합니다.';
+    value.documents[0].excerptHash = createHash("sha256").update(value.documents[0].excerpt).digest("hex");
+    fetchMock.mockReset().mockResolvedValueOnce(Response.json({ input_tokens: 1200 })).mockResolvedValueOnce(Response.json({
+      status: "completed", model: "gpt-6-luna", usage: { input_tokens: 1200, output_tokens: 100, total_tokens: 1300 },
+      output: [{ type: "message", status: "completed", content: [{ type: "output_text", text: JSON.stringify({
+        summary: "검토 제안", matches: [{ documentId: "document-1", destination: ["백엔드"], evidence: value.documents[0].excerpt, date: null }], held: [], questions: [],
+      }) }] }],
+    }));
+    expect(await organizeLive(value, "http://127.0.0.1:3034", "openai")).toMatchObject({ ok: true,
+      organization: { matches: [{ documentId: "document-1", evidence: value.documents[0].excerpt }], held: [] },
+    });
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.text.format.schema.properties.matches.items.properties.evidence).toEqual({ type: "string", minLength: 8, maxLength: 180 });
+    expect(JSON.parse(body.input).documents[0].evidenceOptions).toContain(value.documents[0].excerpt);
+    expect(body.text.format.schema.properties.matches.items.properties.documentId.enum).toEqual(["document-1"]);
+  });
+
   it("keeps flexible paths while supplying a conditional importance rubric to the model", async () => {
     const value = input();
     value.request = "중요도에 따라 상 중 하로 나뉘어서 분류해줘";

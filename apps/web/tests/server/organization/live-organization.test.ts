@@ -73,6 +73,35 @@ beforeEach(() => {
 });
 
 describe("authenticated local excerpt boundary", () => {
+  it("keeps a contradictory match/hold as a review question instead of executing it or rejecting every file", async () => {
+    generate.mockResolvedValueOnce({ model: "fixture", usage: { inputTokens: 10, outputTokens: 10, totalTokens: 20 }, value: {
+      summary: "검토 제안", matches: [{ documentId: "document-1", destination: ["성능"], evidence: excerpt, date: null }],
+      held: [{ documentId: "document-1", reason: "두 주제가 섞여 분류 확인이 필요합니다." }], questions: [{ documentId: "document-1", kind: "destination" }],
+    } });
+    expect(await organizeLive(input(), "http://127.0.0.1:3034")).toMatchObject({ ok: true,
+      organization: { matches: [], held: [{ documentId: "document-1" }] }, questions: [{ documentId: "document-1", kind: "destination" }],
+    });
+    expect(generate).toHaveBeenCalledOnce();
+  });
+
+  it("still rejects unknown documents even when they appear in both matches and holds", async () => {
+    generate.mockResolvedValueOnce({ model: "fixture", usage: { inputTokens: 10, outputTokens: 10, totalTokens: 20 }, value: {
+      summary: "검토 제안", matches: [{ documentId: "unknown", destination: ["성능"], evidence: excerpt, date: null }],
+      held: [{ documentId: "unknown", reason: "확인 필요" }], questions: [{ documentId: "unknown", kind: "destination" }],
+    } });
+    expect(await organizeLive(input(), "http://127.0.0.1:3034")).toMatchObject({ ok: false, reason: "invalid-plan" });
+  });
+
+  it("holds a document proposed for two destinations instead of rejecting the whole batch", async () => {
+    generate.mockResolvedValueOnce({ model: "fixture", usage: { inputTokens: 10, outputTokens: 10, totalTokens: 20 }, value: {
+      summary: "검토 제안", matches: ["백엔드", "프론트엔드"].map(folder => ({ documentId: "document-1", destination: [folder], evidence: excerpt, date: null })), held: [], questions: [],
+    } });
+    expect(await organizeLive(input(), "http://127.0.0.1:3034")).toMatchObject({ ok: true,
+      organization: { matches: [], held: [{ documentId: "document-1" }] }, questions: [{ documentId: "document-1", kind: "destination" }],
+    });
+    expect(generate).toHaveBeenCalledOnce();
+  });
+
   it("rejects a changed provider before reserving or sending personal excerpts", async () => {
     vi.stubEnv("AI_PROVIDER", "openai");
     vi.stubEnv("OPENAI_API_KEY", "fixture-openai-key");

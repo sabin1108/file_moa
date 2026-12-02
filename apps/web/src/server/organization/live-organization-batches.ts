@@ -11,6 +11,23 @@ import { z, ZodError } from "zod";
 import type { AiGenerationProfile } from "../ai/ai-models";
 
 function parseBatch(value: unknown, request: OrganizationRequest, answers: readonly ReviewAnswer[]) {
+  const decisions = z.object({ matches: organizationResponseSchema.shape.matches, held: organizationResponseSchema.shape.held }).safeParse(value);
+  if (decisions.success) {
+    const uncertain = new Set(decisions.data.held.map(item => item.documentId));
+    const seen = new Set<string>();
+    const duplicates = new Set<string>();
+    for (const item of decisions.data.matches) {
+      if (seen.has(item.documentId)) duplicates.add(item.documentId);
+      seen.add(item.documentId);
+    }
+    for (const id of duplicates) uncertain.add(id);
+    // A contradictory AI proposal stays held; it never becomes an executable match.
+    if (decisions.data.matches.some(item => uncertain.has(item.documentId)))
+      value = { ...(value as Record<string, unknown>), matches: decisions.data.matches.filter(item => !uncertain.has(item.documentId)),
+        held: [...decisions.data.held, ...[...duplicates].filter(id => !decisions.data.held.some(item => item.documentId === id))
+          .map(documentId => ({ documentId, reason: "AI가 이 자료에 여러 분류를 제안했어요. 원문을 확인하고 한 목적지를 선택해 주세요." }))],
+      };
+  }
   try { return parseLiveOrganizationResponse(value, request, answers); }
   catch (error) {
     if (!(error instanceof Error) || error.message !== "ungrounded-organization-evidence") throw error;
