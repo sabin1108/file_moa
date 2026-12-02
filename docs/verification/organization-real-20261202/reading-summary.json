@@ -1,0 +1,180 @@
+{
+  "study": "docs-reading-20261202",
+  "sourceCommit": "8225f74e237da6c99a42be320c68a9d84de3c3e6",
+  "scope": "Git-tracked docs/**/*.md, including19 tracked reports;3 untracked private reports excluded.",
+  "documents": {
+    "unique": 398,
+    "instances": 400,
+    "updatedVersions": 2
+  },
+  "corpus": {
+    "requests": 18,
+    "validResponses": 18,
+    "initialProposals": 390,
+    "initialHeld": 8,
+    "manualHeldResolutions": 8,
+    "manualProposalCorrections": 5
+  },
+  "readingGroups": {
+    "firstRead": 8,
+    "referenceWhenWorking": 234,
+    "notNeededNow": 156
+  },
+  "firstRead": [
+    {
+      "source": "docs/PRD.md",
+      "order": 1,
+      "purpose": "무엇을 만들고 현재 무엇이 되는지"
+    },
+    {
+      "source": "docs/코드_이해하기.md",
+      "order": 2,
+      "purpose": "사용자 행동에서 함수를 따라 읽는 방법"
+    },
+    {
+      "source": "docs/code-map.md",
+      "order": 3,
+      "purpose": "기능별 시작점과 코드 위치"
+    },
+    {
+      "source": "docs/모아_전체_코드_흐름_설명서.md",
+      "order": 4,
+      "purpose": "대화·파일·인증의 실제 호출 흐름"
+    },
+    {
+      "source": "docs/architecture.md",
+      "order": 5,
+      "purpose": "브라우저·서버·AI·파일의 책임과 경계"
+    },
+    {
+      "source": "docs/guidelines.md",
+      "order": 6,
+      "purpose": "코드를 수정할 때 지킬 규칙"
+    },
+    {
+      "source": "docs/specs/workflows.md",
+      "order": 7,
+      "purpose": "계획·실행·실패·복구의 사용자 계약"
+    },
+    {
+      "source": "docs/testing-strategy.md",
+      "order": 8,
+      "purpose": "합성 검사와 실제 검증을 구분하는 기준"
+    }
+  ],
+  "coreApplication": {
+    "selectedBy": "assistant review; not automatic top8 selection",
+    "attempts": [
+      {
+        "tag": "reading-core",
+        "ok": false,
+        "reason": "invalid-json",
+        "matches": null,
+        "held": null,
+        "elapsedMs": 38853.10000000149
+      },
+      {
+        "tag": "reading-core-retry01",
+        "ok": false,
+        "reason": "output-limit",
+        "matches": null,
+        "held": null,
+        "elapsedMs": 43590.60000000149
+      },
+      {
+        "tag": "reading-core-simple",
+        "ok": false,
+        "reason": "invalid-json",
+        "matches": null,
+        "held": null,
+        "elapsedMs": 8135.30000000447
+      },
+      {
+        "tag": "reading-core-retry02",
+        "ok": true,
+        "reason": null,
+        "matches": 7,
+        "held": 1,
+        "elapsedMs": 5401.29999999702
+      },
+      {
+        "tag": "reading-core-reviewed",
+        "ok": true,
+        "reason": null,
+        "matches": 8,
+        "held": 0,
+        "elapsedMs": 5226.10000000149
+      }
+    ],
+    "appliedCopies": 8,
+    "recoveredCopies": 8,
+    "bytes": 361313
+  },
+  "sourceIntegrity": {
+    "originalDocumentsChecked": 398,
+    "originalMoves": 0,
+    "originalDeletes": 0,
+    "sourceHashMismatch": 0,
+    "appliedCore": 8,
+    "restoredCore": 8,
+    "siteGuideSaved": true
+  },
+  "ui": {
+    "keyboardToggle": true,
+    "focusRestored": true,
+    "widths": [
+      {
+        "width": 390,
+        "documentWidth": 380,
+        "outlineVisible": true,
+        "selected": 8
+      },
+      {
+        "width": 768,
+        "documentWidth": 758,
+        "outlineVisible": true,
+        "selected": 8
+      },
+      {
+        "width": 1440,
+        "documentWidth": 1430,
+        "outlineVisible": true,
+        "selected": 8
+      }
+    ],
+    "noAiCall": true,
+    "physicalIme": "not checked; existing composition regressions only"
+  },
+  "knownProductionUsage": {
+    "inputTokens": 647936,
+    "outputTokens": 44037,
+    "totalTokens": 691973
+  },
+  "failedUsageComplete": false,
+  "totalCost": null,
+  "limitations": [
+    "Body excerpt1200 characters plus partial top-level Markdown headings800 characters, not full-body analysis.",
+    "Proposals with assistant review, not independently proven398-document accuracy.",
+    "18 corpus requests succeeded; separate core requests include3 format/output failures before successful review and application.",
+    "12 groups of proposed destination-name collisions remain; all398 files were not physically reorganized.",
+    "Two earlier managed-dialog close actions left the browser renderer unresponsive; cause unresolved.",
+    "No human reading-time baseline, cost saving or ROI was measured."
+  ],
+  "manifestSha256": "a9d889477ec1f90029fa69fe427e36d5301142cf67854c1f5f8ec6adb1350f09",
+  "followupSha256": "b11a403c8fe7ec078638c3732aa57e82458a527225a4b4381e5cab4171f3da3c",
+  "verification": {
+    "fullSuite": {
+      "files": 197,
+      "tests": 1791
+    },
+    "finalFocused": {
+      "files": 16,
+      "tests": 196
+    },
+    "typecheck": "passed",
+    "lintErrors": 0,
+    "existingLintWarnings": 1,
+    "build": "j0U3IgPKHoPYqONLfPG5p",
+    "independentReview": "CLEAR"
+  }
+}
