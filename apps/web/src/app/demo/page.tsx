@@ -1,9 +1,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getSampleCatalog } from "../../server/demo/sample-catalog";
+import { GUIDED_CATALOG } from "../../features/sample-workspace/guided/guided-case";
 import { readSampleAccess, SAMPLE_COOKIE } from "../../server/demo/sample-session";
 import { SampleWorkspace } from "../../features/sample-workspace/SampleWorkspace";
-import { getSampleAiProvider } from "../../server/ai/ai-provider";
 
 export const metadata = { title: "샘플 작업 공간 · 모아" };
 
@@ -12,15 +11,12 @@ export default async function SamplePage() {
 
   if (!access) redirect("/demo/start");
 
-  const provider = getSampleAiProvider();
-
   return (
     <SampleWorkspace
       key={access.session.id}
-      catalog={getSampleCatalog()}
+      catalog={GUIDED_CATALOG}
       session={access.session}
       remainingMs={access.remainingMs}
-      aiProvider={provider}
     />
   );
 }

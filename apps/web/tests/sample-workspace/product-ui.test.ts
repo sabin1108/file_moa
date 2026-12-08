@@ -33,7 +33,7 @@ describe("demo presents the product UI", () => {
     const { SampleWorkspace } = await import("../../src/features/sample-workspace/SampleWorkspace");
     const html = renderToStaticMarkup(createElement(SampleWorkspace, { catalog,
       session: { kind: "sample", id: "files-ui", version: "1", expiresAt: 1 }, remainingMs: 0,
-      view: "files", answerAction: async () => ({ ok: false, code: "unavailable" } as const), organizeAction: async () => ({ ok: false, code: "unavailable" } as const) }));
+      view: "files" }));
     expect(html).toContain('aria-label="자료 폴더 탐색"');
     expect(html).not.toContain("AI로 분류 제안");
     expect(html).not.toContain("자료 선택</span>");

@@ -144,7 +144,7 @@ export function OnboardingPage({ mode = "live", initialView }: OnboardingPagePro
             {action}
             <Icon name="chevron" size={18} />
           </StartLink>
-          {sample && <p className={styles.sampleScope}>체험의 파일 변경은 가상 자료에만 적용돼요. AI 기능은 체험 환경의 제공 범위와 사용 한도를 따라요.</p>}
+          {sample && <p className={styles.sampleScope}>실제 문서 분류 사례를 준비된 답변으로 따라가는 선택형 체험입니다. 외부 AI를 호출하지 않으며 파일 변경은 이 탭의 가상 자료에만 적용돼요.</p>}
         </section>
       </main>
 

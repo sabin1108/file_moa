@@ -1,0 +1,406 @@
+{
+    "case":  {
+                 "totalDocuments":  398,
+                 "firstRead":  8,
+                 "reference":  234,
+                 "history":  156,
+                 "aiProposals":  335,
+                 "manualClassifications":  63,
+                 "correctedProposals":  27,
+                 "sourceDate":  "2026-12-02",
+                 "description":  "실제 프로젝트 문서 398개의 분류 결과에서 대표 16개를 골랐습니다. 준비된 제안과 안내를 선택하며 체험하고 외부 AI를 호출하지 않습니다."
+             },
+    "catalog":  {
+                    "version":  "1",
+                    "folders":  [
+                                    {
+                                        "id":  "case-folder-1",
+                                        "label":  "받은 자료/docs"
+                                    },
+                                    {
+                                        "id":  "case-folder-2",
+                                        "label":  "기획·요구사항/제품범위/먼저 읽기"
+                                    },
+                                    {
+                                        "id":  "case-folder-3",
+                                        "label":  "개발구조·공통규칙/코드읽기·개발규칙/먼저 읽기"
+                                    },
+                                    {
+                                        "id":  "case-folder-4",
+                                        "label":  "개발구조·공통규칙/아키텍처·경계/먼저 읽기"
+                                    },
+                                    {
+                                        "id":  "case-folder-5",
+                                        "label":  "받은 자료/docs/specs"
+                                    },
+                                    {
+                                        "id":  "case-folder-6",
+                                        "label":  "기획·요구사항/사용자흐름/먼저 읽기"
+                                    },
+                                    {
+                                        "id":  "case-folder-7",
+                                        "label":  "테스트·품질·성능/테스트설계·데이터셋/먼저 읽기"
+                                    },
+                                    {
+                                        "id":  "case-folder-8",
+                                        "label":  "서버·인증·DB/DB·데이터계약/기능 참고"
+                                    },
+                                    {
+                                        "id":  "case-folder-9",
+                                        "label":  "검색·RAG/의미검색·근거랭킹/기능 참고"
+                                    },
+                                    {
+                                        "id":  "case-folder-10",
+                                        "label":  "대화·기록·위키/일반대화·스트림/기능 참고"
+                                    },
+                                    {
+                                        "id":  "case-folder-11",
+                                        "label":  "로컬파일·편집·복구/보존·휴지통·복구/기능 참고"
+                                    },
+                                    {
+                                        "id":  "case-folder-12",
+                                        "label":  "AI·문서분류/근거·응답검증/기능 참고"
+                                    },
+                                    {
+                                        "id":  "case-folder-13",
+                                        "label":  "로컬파일·편집·복구/문서읽기·PDF·OCR/기능 참고"
+                                    },
+                                    {
+                                        "id":  "case-folder-14",
+                                        "label":  "받은 자료/docs/verification/animation-replacement"
+                                    },
+                                    {
+                                        "id":  "case-folder-15",
+                                        "label":  "프론트엔드·UX/로딩·애니메이션/기록"
+                                    },
+                                    {
+                                        "id":  "case-folder-16",
+                                        "label":  "배포·운영/배포·환경설정/기록"
+                                    }
+                                ],
+                    "documents":  [
+                                      {
+                                          "id":  "case-doc-1",
+                                          "name":  "PRD.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 제품 범위\n\n2026-11-15 최신 후속: [선택 설치형 의미 검색](verification/optional-semantic-20261115/README.md)을 추가했다. 자료 찾기에서 선택해 사용·준비하고 폴더 설정에서 같은 모델을 관리한다. 설치 없이 기본 검색을 쓴다. 약150MiB 공개 파일 다운로드와 수백MiB 실행 메모리가 들 수 있으며, 계정·작업 공간·연결별 파생 벡터와 필수 조건·현재 원본 검사를 유지한다. 명세는 [선택 의미 검색](specs/optional-semantic-search.md)이다.\n\n앞선 [지속 탐색 재개·자동 metadata 확인과 운영 반영](verification/local-rag-followup-20261115/README.md)과 아래 초기 후속의 운영 미실행/의미 검색 비채택 표시는 각 검증 시점의 기록이다. 작은 합성셋의 성공을 범용 의도 해석이나 실제 개인 자료 전반의 검색 품질 보장으로 취급하지 않는다.\n\n## 2026-11-15 검색·RAG 후속\n\n현재 소스는 필수/선호/구절/제외/형식/경로와 출처를 보존하는 검색 조건, 미지원 형식도 포함한 기기 catalog, 수동 갱신/파생 색인 삭제를 제공한다. 질문만 전송하는 AI 조건 제안은 기본 비활성이고 운영 migration/flag 적용은 미실행이다. MiniSearch/로컬 embedding은 합성 평가 후 비채택했으며 일반 의미 검색 기능의 완료가 아니다. [구현·평가·한계](verification/local-rag-20261115/README.md)\n\n## 현재 구현 상태 — 2026-11-13\n\n현재 소스에는 Better Auth 인증·workspace 격리, 로컬 폴더 탐색·편집·복사/이동·복구, PDF/OCR, 정식 채팅·선택 자료 질문·정리 제안, OpenAI/",
+                                          "sourceFolderId":  "case-folder-1",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-2",
+                                                           "reason":  "기획·요구사항 / 제품범위 · 먼저 읽기",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-2",
+                                          "name":  "코드_이해하기.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 사용자 행동을 따라 읽는 모아 코드\n\n2026-11-13 현재 구조를 처음부터 배우는 통합 안내는 [모아 전체 코드 흐름 설명서](모아_전체_코드_흐름_설명서.md)다. 큰 페이지에서 부품으로 내려가는 조립과 실행 원리·공통 UI·서버·DB·설정·검증을 함께 다룬다. 아래 날짜별 설명은 각 기능이 만들어진 당시 맥락과 추가 세부 설명으로 읽는다.\n\n2026-11-09 최신 대화 진입: [LiveConversation](../apps/web/src/features/conversation-workspace/LiveConversation.tsx)의 하나의 입력에서 [useWorkspaceConversation](../apps/web/src/features/conversation-workspace/material-work/useWorkspaceConversation.ts)이 요청을 판단한다. 일반 질문은 기존 스트림으로, 자료 찾기/정리는 기존 controller로 연결하고 필요한 패널을 같은 메시지 안에 표시한다. 전체 화면 교체는 제거했다. [최신 읽을 순서와 검증](verification/unified-conversation/README.md).\n\n2026-11-08 자료 찾기: 요청 → 조건 확인 → 명시 검색 → 기존 session/Worker 전체 본문 근거 → 후보/확인 필요 → 기존 원문 미리보기는 [실제 함수 흐름](reports/document-find-reading.md)을 따른다. [검증과 지원 범위](verification/document-find/README.md).\n\n2026-11-08 채팅 답변: 질문 뒤 입력 → 초안 보존 → 로컬 근거 해석 → 기존 검증/동의 폐기 → 기존 질문 입력과 대화 표시 → 새 명시 전송은 [실제 함수 흐름](reports/org",
+                                          "sourceFolderId":  "case-folder-1",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-3",
+                                                           "reason":  "개발구조·공통규칙 / 코드읽기·개발규칙 · 먼저 읽기",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-3",
+                                          "name":  "code-map.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 코드 읽기 안내 — 화면 진입부터 로컬 파일 읽기까지\n\n2026-11-18 데모 현재 자료 연결: `sample-file-workspace.sampleFileView` → `sample-state.sampleActiveCatalog`에서 현재 파일을 질문·검색·정리 화면에 공급한다. `sampleSelectedMaterials` → 서버 `resolveSampleMaterials` → 인용/분류 근거 검증으로 이어진다. AI 계획 적용·되돌리기는 같은 파일 노드를 갱신하며 동의와 준비 상태는 자료 개정 번호로 무효화한다. [검증·한계](verification/demo-material-sync-20261118/README.md).\n\n2026-11-18 데모 파일 작업: `SampleWorkspace` → `SampleFilesWorkspace` → `SampleFileController` → 순수 `sample-file-workspace` 규칙 → `SampleWorkspaceStore`/`sample-state` 저장·복원 순서다. 정식 파일 UI의 생성 폼·관리 dialog·목적지 picker를 재사용하며 실제 폴더 핸들 대신 탭의 예시 사본을 사용한다. 검색 대화는 공통 `ConversationWorkspace`의 지난 기록 접기와 검색 panel의 스크롤 중 실행 조작을 사용한다. [변경 파일·검증·한계](verification/resume-fixes-20261118/README.md).\n\n초보자용 통합 해설은 [모아 전체 코드 흐름 설명서](모아_전체_코드_흐름_설명서.md)를 먼저 읽는다. 아래는 필요한 소스로 빠르게 이동하기 위한 지도와 날짜별 구현 맥락이다.\n\n## 2026-11-13 기능별로 따라 읽는 현재 구조\n\n큰 조립점에서 실제 행동의 담당 기능으로 내려간다. ",
+                                          "sourceFolderId":  "case-folder-1",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-3",
+                                                           "reason":  "개발구조·공통규칙 / 코드읽기·개발규칙 · 먼저 읽기",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-4",
+                                          "name":  "모아_전체_코드_흐름_설명서.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 모아 전체 코드 흐름 설명서\n\n기준: 2026-11-13 기능 중심 구조 개편 이후의 실제 소스.\n\n이 문서는 화면에서 한 행동이 작은 부품을 거쳐 처리되고, 그 결과가 다시 화면에 나타나는 과정을 설명한다. 목표는 파일 이름을 외우는 데서 끝내지 않고, 코드를 열어 “이 값은 여기서 들어오고, 이 조건을 통과하면 이 함수를 호출하며, 반환값이 이 화면을 바꾼다”라고 설명할 수 있게 되는 것이다.\n\n처음에는 01~05를 순서대로 읽는다. 그 뒤에는 실제로 사용할 기능의 장으로 이동해도 된다. 코드 링크를 열어 문서의 함수 이름을 찾고, 발췌 바로 앞뒤의 조건도 함께 읽으면 좋다. 아래 코드 블록은 실제 소스의 일부이며, 떨어진 부분을 묶은 경우에는 생략을 표시했다. 수정용 완성 코드가 아니다.\n\n이번 문서 작성은 소스 읽기와 설명·링크 검증을 수행한 작업이다. 프로그램 실행 결과는 [구조 개편 검증 보고서](verification/feature-first-restructure-20261113/README.md)의 실행 시점과 범위를 따로 확인한다. 파일에 구현이 있다는 사실, 합성 환경에서 통과했다는 사실, 실제 계정·파일·공급자에서 확인했다는 사실을 구분한다.\n\n분리 이유는 소스 주석·프로젝트 지침과 현재 구조가 만드는 효과를 근거로 설명한다. 주석에 없는 설계 동기는 코드 구조에 대한 해석이며, 개발 당시의 결정을 새로 입증한 기록으로 보지는 않는다.\n\n\u003ca id=\"visual-map\"\u003e\u003c/a\u003e\n## 전체 연결 구조를 그림으로 보기\n\n### 페이지에서 기능 부품으로 내려가는 구조\n\n첫 그림의 화살표는 **바깥 틀이 안쪽 화면을 감싸거나 연결하는 관계**다. 모든 페이지가 차례로 실행된다는 뜻은 아니다. Next가 현재 주소에 맞는 page를 고르고, 그 page가 해당 기능의 ",
+                                          "sourceFolderId":  "case-folder-1",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-3",
+                                                           "reason":  "개발구조·공통규칙 / 코드읽기·개발규칙 · 먼저 읽기",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-5",
+                                          "name":  "architecture.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 기술 경계\n\n## 선택 로컬 의미 검색 — 2026-11-15\n\n`SemanticModelPanel`을 자료 찾기·폴더 설정에서 공유하고 Provider 소유 `SemanticModelController`만 전용 Worker를 시작한다. 설치 상태 확인은 Cache API만 읽으며 SDK·모델 추론·폴더 읽기를 시작하지 않는다. Transformers.js3.8.1과 ORT Web 버전을 고정하고 실행 파일만 앱에서 제공한다. 모델 가중치는 서버에 올리지 않고 설치 행동 뒤 공개된 고정 revision에서 받는다. Worker의 네트워크 guard는 고정 공개 파일만 허용하고 SDK가 파싱하기 전에 전체 크기·SHA-256을 검증한다. 추론 중 공개 파일 누락은 네트워크로 재설치하지 않고 기본 검색으로 돌아간다. 이는 전체 사이트의 오프라인 제공을 뜻하지 않는다.\n\n모델 Cache는 브라우저 origin 안에서 공유한다. IndexedDB schema5의 semanticVectors·semanticStats·semanticEpoch는 owner/workspace/connection과 path/hash/parser/model 버전으로 격리한다. 본문은 벡터 행에 중복 저장하지 않는다. 현재 원본 읽기·hash 검사는 기존 Worker에서 유지하고, 일치하는 현재 본문의 구간만 의미 후보가 된다. 점수 계산은 의미 검색 Worker에서 한다. 삭제/clear 세대는 같은 저장 transaction에서 바뀌며 늦은 준비·결과를 거부한다. 의미 검색은 설명 문장과 사용자가 확인한 필수 조건을 분리하고 +검색어·구절·제외·형식·경로·명시 기간을 완화하지 않는다. 원격 질문 해석과 별도 기능이며 선택 자료의 AI 전송은 기존 발췌 확인·동의 경로를 유지한다.\n\n한도·검증·라이선스 출처는 [명",
+                                          "sourceFolderId":  "case-folder-1",
+                                          "proposal":  {
+                                                           "folderId":  null,
+                                                           "reason":  "기술 경계와 개별 기능이 함께 있어 문서 전체의 주 담당을 확인해 주세요.",
+                                                           "reviewRequired":  true
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-6",
+                                          "name":  "guidelines.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 개발 주의사항과 원문 적용 판단\n\n## 현재 적용 범위 — 2026-11-13\n\n현재는 실제 인증·서버 DB·일반/자료 AI 호출·로컬 기록과 검증된 파일 작업이 연결돼 있다. 기능별 책임과 권한의 현재 기준은 [기술 경계](architecture.md#현재-구조와-상태-소유--2026-11-13)를 따른다. 아래 날짜별 미구현·시안 표현은 해당 시점의 기록이며 현재 제품 전체의 상태를 뜻하지 않는다.\n\n미저장 편집은 문서 이탈 경고와 내부 이동 확인을 함께 적용한다. 삭제는 종류가 확인된 내구성 있는 표식 뒤에만 화면의 저장 선택을 바꾸고, 초안과 현재 대화는 임시 상태로 보존한다. 기존 종류 충돌과 뜻을 확인할 수 없는 삭제 표식은 자동 삭제하지 않는다. 새 회귀의 [수정·검증 범위](verification/audit-data-preservation-20261113/README.md)를 따른다.\n\n## 작성 언어 — 2026-11-08 사용자 요구\n\n답변·문서·코드 주석에 한자와 중국어·일본어 표현을 사용하지 않는다. 전문 용어는 일반적으로 통용되는 한국어 또는 영어로 작성한다. 기존 코드 주석도 같은 규칙을 적용하며 의미를 유지해 수정한다. 테스트 설명과 임의로 만든 자료 이름도 한국어 또는 영어로 작성한다.\n\n## 구현 설명의 대상과 깊이 — 2026-11-07 사용자 정정\n\n“어떤 함수/방식으로 해결했는가”라는 질문은 해당 구현의 코드 흐름과 해결 원리를 이해하려는 요청이다. 사용자가 예시로 언급한 callback·searchParams 등에 설명 범위를 한정하지 않는다. 실제 관련 함수/API를 선택한 이유와 호출·입출력·상태 변화, 변경 전후의 인과관계를 쉬운 개념 설명 및 필요한 실제 코드와 연결한다. 상세 설명 규칙은 루트 AGENTS.md의 ‘구현 원리 설명’을 ",
+                                          "sourceFolderId":  "case-folder-1",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-3",
+                                                           "reason":  "개발구조·공통규칙 / 코드읽기·개발규칙 · 먼저 읽기",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-7",
+                                          "name":  "workflows.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 사용자 흐름 명세 — 개정 2026-10-23\n\n## DEMO-CONVERSATION-001 — 2026-11-17\n\n[데모 대화와 자료 작업 연결](demo-conversation-parity-20261117.md)을 따른다. 단계별 채팅·큰 자료 선택·공통/개별 답변·명시 전송·검토·샘플 적용과 되돌리기를 공용 기능과 연결한다. 중요도 분류의 날짜 없는 계약, 누락 자료의 확인 전환, 잘못된 인용의 자료별 격리를 검증한다. 잘린 JSON이나 여러 객체, 원문과 다른 인용은 실행 근거로 사용하지 않는다.\n\n## ORG-IMPORTANCE-001 / CHAT-HISTORY-001 — 2026-11-17\n\n- 중요도 상·중·하만 요청하면 기존 상대 목적지 세 등급과 `date:null`을 생성·응답 계약에서 확인한다. 기준이 따로 없을 때는 보안/원본 보호/필수 동작, 품질/성능/사용성, 선택적 개선/후속 기능을 기본 기준으로 제안하며 주관적 제안임을 알린다. 개별 등급 미지정을 이유로 전부 보류하지 않는다. 사용자 명시 답변과 다른 분류·날짜 요청은 기존 계약을 따른다. 부정한 중요도 요청에 이 전용 계약을 강제하지 않는다.\n- JSON 읽기 실패, 원문 인용 불일치, 날짜 불일치, 경로/자료 목록 불일치, 확인 답변 충돌을 안전한 코드로 구별한다. 원문·경로·공급자 원시 응답을 운영 오류 로그에 남기지 않는다. 실패 계획을 적용하거나 자동 재시도하지 않는다.\n- 이전 메시지는 접지 않고 같은 대화 스크롤 면에 표시한다. 사용자와 모아의 이름/배경/테두리를 구분하고 과거 정리 단계의 조작을 중복 노출하지 않는다. 새 질문으로 이동한 뒤 사용자가 위를 읽으면 같은 응답의 완료 갱신이 스크롤을 끌어내리지 않는다.\n\n## ORG-UX-001~003: 선택창 끝과 질문 전환 — 2026-",
+                                          "sourceFolderId":  "case-folder-5",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-6",
+                                                           "reason":  "기획·요구사항 / 사용자흐름 · 먼저 읽기",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-8",
+                                          "name":  "testing-strategy.md",
+                                          "format":  "md",
+                                          "excerpt":  "# SDD·TDD와 테스트셋 운영 제안\n\n## 현재 실행과 계획의 구분 — 2026-11-13\n\n현재 실제 기능의 단위·통합 테스트와 격리 브라우저 회귀를 실행하고 있다. 아래 초기 12개 시나리오는 당시 제안한 계약이며, 현재 테스트 전체가 아직 시안이라는 뜻이 아니다. `pnpm check`는 Prisma schema·타입·린트·Vitest·서버/기능 경계·빌드를 검사한다. 브라우저·S0 그래프·실제 DB/RLS·공급자·운영 응답은 포함하지 않으므로 별도 실행 근거를 남긴다. [이번 수정 결과](verification/audit-data-preservation-20261113/README.md)는 실패 테스트 → 수정 → 재실행과 미검증 범위를 구분한다.\n\n2026-11-08 정식 전송 경계: LT-S01~06의 변경/취소/인증/중복/한도 실패를 먼저 고정하고 구현했다. 추가 데이터는 테스트 안에서 직접 만든 짧은 MD/TXT와 기존 합성 OPFS이며 seed 난수 데이터셋이나 의미 정확도 정답셋을 새로 만들지 않았다. 기존 holdout/평가 원문을 공급자 입력으로 사용하지 않았다. 공급자/세션/DB 대체 검사와 실제 production 비로그인/Origin 거부를 구분한 [결과](verification/live-ai-transfer/README.md)를 따른다. 실제 개인 문서 모델 호출이나 새 청구 검증은 하지 않는다.\n\n## 단계와 단위\nSDD는 명세 기반 개발로 해석한다. 다른 의미를 의도했다면 용어와 계약을 수정한다.\n명세(사용자 결과·예외·금지 부작용) → Given/When/Then → 필요한 실패 테스트 → 최소 구현 → 리팩터링 순서.\n초기 문서 작성 당시에는 시안 단계였다. 아래 12개 시나리오는 당시 제안한 테스트 계약이며, 그 자체를 실행해서 통과한 제품 테",
+                                          "sourceFolderId":  "case-folder-1",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-7",
+                                                           "reason":  "테스트·품질·성능 / 테스트설계·데이터셋 · 먼저 읽기",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-9",
+                                          "name":  "auth-database-design.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 인증·개인 작업 공간 DB 설계 초안\n\n2026-11-05. **사용자 지시로 실제 Supabase에 DB 기반 적용 완료**. 최소 스키마·역할·migration/RLS SQL의 격리 검증과 실환경 runtime 접속·RLS 검증을 마쳤다. 인증 API/앱 DB client 연결과 로컬 owner 교체·다중 폴더는 아직 구현 전이다. [실행 결과와 범위](../verification/auth-database/README.md)를 전체 인증 시나리오와 구분한다.\n\n## 설계의 출발점\n\n### 2026-11-06 이메일 인증 API 단위\n\n- `/api/auth/[...all]`은 Better Auth 프로토콜용 Route Handler 예외다. GET 세션조회/이메일확인/재설정 callback과 POST 이메일가입/로그인/로그아웃/인증메일 재발송/재설정 요청·실행만 노출한다. 후속 화면은 Server Actions를 통해 같은 서버 API를 호출한다.\n- 이메일 소유확인 전 로그인/Workspace 접근 금지. 가입·이메일확인 직후 자동 로그인 없음. 확인 링크 만료 1시간, 재설정 토큰 만료 30분. 이메일확인 재클릭은 로그인 없는 멱등 응답, 재설정 토큰은 DB에서 한 번 소비하고 기존 세션을 함께 폐기한다.\n- Origin/CSRF와 callback URL 검증 유지. 비밀번호 12~128자. 알려지지 않은 이메일/중복가입에 실제 계정 존재를 드러내지 않고 외부 redirect·미구현 auth endpoint를 차단한다. JSON에서 세션 token을 제거하고 쿠키의 HttpOnly/SameSite와 HTTPS Secure를 유지한다.\n- Resend는 기존 fetch로 호출한다. 발신자·키는 서버 설정이며 토큰 URL/수신자/키를 로그로 남기지 않는다. 요청 뒤 Next a",
+                                          "sourceFolderId":  "case-folder-5",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-8",
+                                                           "reason":  "서버·인증·DB / DB·데이터계약 · 기능 참고",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-10",
+                                          "name":  "optional-semantic-search.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 선택형 기기 의미 검색 — 2026-11-15\n\n추가 동시성 계약: 원본 snapshot 잠금은 유지하되 모델 계산 동안 source WebLock을 점유하지 않는다. 저장 시 현재 본문 hash/parser/textLength와 scope/model epoch를 벡터/통계와 같은 IndexedDB transaction에서 재검사한다. 다른 탭의 기본 검색이 모델 계산을 기다리지 않아야 한다.\n\n사용자 승인: 자료 찾기에 설치 진입점/사용 옵션, 전체 설정의 폴더 연결/로컬 검색에 설치·삭제·용량/폴더 준비를 둔다. 채팅 설정에는 추가하지 않는다.\n\n- SEM-01: 기본 검색은 설치·다운로드·의미 색인 상태와 독립적으로 유지한다. 기본 화면/단어 검색에서 SDK import, 모델 Worker, 모델 네트워크는0이다. 다운로드와 자료 준비는 각각 사용자 조작이다.\n- SEM-02: 모델 ID/revision/dtype/자산 hash를 고정한다. 전용 모델 cache와 same-origin WASM을 사용한다. 설치 모드에서만 공개 manifest 자산 GET을 허용한다. 설치 완료는 전체 자산 검증/모델 초기화 성공 뒤이며 취소/실패는 준비됨이 아니다. 추론의 cache miss는 외부 fetch를 막고 재설치를 안내한다.\n- SEM-03: 모델은 이 브라우저에서 공유하고 본문/벡터는 owner/workspace/connection/path/hash/parser/model/chunk version으로 분리한다. 벡터에는 원문을 복제하지 않는다. 설치만으로 폴더를 읽지 않는다. 모델 삭제는 전용 자산만 지우고 의미검색을 중지하며, 연결 색인 삭제는 해당 scope의 벡터/통계도 원자 삭제한다.\n- SEM-04: 설명 문장과 확인한 필수 조건을 분리한다. 모드 전환은 기존 조건을 자",
+                                          "sourceFolderId":  "case-folder-5",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-9",
+                                                           "reason":  "검색·RAG / 의미검색·근거랭킹 · 기능 참고",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-11",
+                                          "name":  "general-chat.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 자료 없는 일반 AI 대화\n\n## 대화 도구와 기록함 표시 — 2026-11-09\n\n기본 입력 위에는 자료 연결·저장 상태·대화 설정만 둔다. 전송 공급자는 한 줄로 표시하고 상세 정책/사용량/프로젝트 식별자는 같은 옆 패널의 설정에서 펼친다. 자료의 실제 발췌와 외부 전송 동의는 요청 시점의 기존 검사를 유지한다. 기록함은 목록·검색·새 항목을 우선하고 저장 폴더 관리를 분리한다. 원본 자료 폴더와 기록 저장 폴더를 구별한다.\n\n옆 패널의 기록/자료/설정 및 저장 위치는 DOM과 controller를 유지해 작성 중인 대화·편집을 잃지 않는다. 제목 행을 눌러 열고 별도 관리 메뉴에서 삭제 확인한다. 삭제는 현재 연결 revision을 다시 검사하며 저장 실패 때 내용을 유지한다. 임시 대화는 명시적으로 보관을 켜기 전까지 디스크에 저장하지 않는다. [UX 검증](../verification/workspace-ux-rebuild/README.md).\n\n## 저장한 자료 근거 복원 — 2026-11-09\n\n완료된 자료 답변의 turn에 선택적인 `evidence`를 저장한다. owner/작업 공간, 안정적인 자료 연결 ID, 상대 경로, 전체 바이트 SHA-256·크기, 실제 인용문만 허용하고 원본 전체 발췌·핸들·권한·전송 동의를 복제하지 않는다. 기존 기록은 필드가 없어도 열린다. 일반 모델 문맥에는 자료 답변과 근거를 포함하지 않는다.\n\n새로고침/과거 대화 열기 뒤에도 같은 `GroundedCitations`와 공통 원문 미리보기를 사용한다. 현재 owner와 선택한 연결이 일치해야 하며 다른 연결을 자동 활성화하거나 이름으로 대신 찾지 않는다. 실제 파일을 Worker에서 해시·인용문 검증하고 권한을 확인한 뒤, 재취득한 파일도 해시해 같은 크기/시각의 교체를 차단한다. 검",
+                                          "sourceFolderId":  "case-folder-5",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-10",
+                                                           "reason":  "대화·기록·위키 / 일반대화·스트림 · 기능 참고",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-12",
+                                          "name":  "recovery-vault.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 전용 복구 보관함과 충돌 덮어쓰기 — 구현 계획\n\n2026-11-04 목록 후속: [보관함 목록·상세](recovery-archive.md)의 metadata 목록과 선택한 payload/양쪽 백업 기록의 읽기 전용 검사를 구현했다. [검증](../verification/recovery-archive/README.md). 아래 보관함 목록 미구현 표기는 이 개정으로 대체한다. 복원/삭제/만료 정책과 별도 과거 overwrite 내역 화면은 후속이다.\n\n2026-11-04 최신: [검증된 백업 후 덮어쓰기](recovery-overwrite.md)의 최종 경고/중단 기본 초점/새 사용자 실행, 백업 당시 파일 핸들과 현재 입력·보관본·양쪽 기록 재검증, 실제 기존 목적지 교체/close·hash·양쪽 overwrite 기록/실패·취소 결과까지 구현했다. [검증](../verification/recovery-overwrite/README.md). 아래 과거 미구현 표기는 이 최신 개정 범위에서 대체한다. 복원·삭제·보존 기간 설정·보관함 목록과 폴더/실제 이동은 후속이다.\n\n2026-11-04 후속: [복구 백업 명세](recovery-backup.md)에 따라 기존 목적지 bytes 고정, 양쪽 prepared/verified/stopped 기록, 보관본 close·재읽기·해시 검증, session의 사전 검사/명시적 실행 API를 구현했다. [검증](../verification/recovery-backup/README.md). 충돌 UI/덮어쓰기·복원·삭제와 보관함 목록 UI는 후속이다. 아래 백업 전체 미구현 표기는 이 개정 범위에서 대체한다.\n\n2026-11-04: [생성·연결 명세](recovery-vault-connection.md)에 따라 위치 관계 검증, 최초 생성/기존",
+                                          "sourceFolderId":  "case-folder-5",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-11",
+                                                           "reason":  "로컬파일·편집·복구 / 보존·휴지통·복구 · 기능 참고",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-13",
+                                          "name":  "organization-provider-recovery.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 실제 자료 정리의 공급자 형식 오류와 중복 제안 복구\n\n2026-12-02. 사용자 요구: 폴더와 정리 기준을 지정한 실제 사례가 끝까지 동작해야 한다. 합성 공급자 응답의 통과를 실제 사용 성공으로 대체하지 않는다.\n\n- ORG-REC-01: 문서 인용 후보는 모델 입력 데이터로 제공한다. 임의 원문을 Structured Outputs의 `enum`에 넣지 않는다. 문서 ID 범위와 인용 길이, 반환 후 원문 포함 검사는 유지한다.\n- ORG-REC-02: 같은 자료의 중복 분류 또는 분류·보류 충돌은 실행 가능한 제안에서 제외하고 자료별 보류 질문으로 남긴다. 없는 ID·범위 밖 ID·잘못된 원문 인용·경로를 승인하지 않는다. 자동 유료 재시도하지 않는다.\n- ORG-REC-03: 공급자 거부는 스트림 시작 전에도 동일하게 분류한다. 거부 본문은 최대8,192bytes만 읽으며 허용한 공급자/작업/HTTP 상태/오류 tag만 서버에 기록한다. 원문·공급자 메시지·임의 tag·키를 기록하지 않는다. 취소와 시간 초과는 그대로 전달한다.\n- ORG-REC-04: 실제 사례는 준비한 자료 수·전송 범위·공급자 호출과 계획 검증·파일 적용·복구를 각각 기록한다. 현재 사용자 폴더와 과거 화면의 문서 수가 다르면 구별한다. 원본 프로젝트 문서 정리 실험은 사본을 사용한다.\n\n실패 회귀와 검증 기록: [실제 정리 오류](../verification/organization-real-20261202/README.md).\n\n## 읽기 필요도 분류의 문서 맥락 — 2026-12-02\n\n사용자는 `docs`의 MD를 읽을 필요가 있는 문서와 지금 읽지 않아도 되는 문서로 구별하고, 읽을 문서는 역할과 순서로 분류하기를 원한다. 기존 제품·설계·검증 다섯 분류는 이 목적을 대신하지 않는다. 원본은 ",
+                                          "sourceFolderId":  "case-folder-5",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-12",
+                                                           "reason":  "AI·문서분류 / 근거·응답검증 · 기능 참고",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-14",
+                                          "name":  "source-file-preview.md",
+                                          "format":  "md",
+                                          "excerpt":  "# MD/TXT 원문 미리보기\n\n2026-10-28. 구현 전 수용 계약. FILE-003은 연결 폴더 안의 한 파일을 명시적으로 열어 읽는 단위다. 파일 변경·전송·색인·Markdown HTML 렌더링은 포함하지 않는다. 기존 목록/연결과 같은 개발용 localhost 경계를 유지한다.\n\n## 읽기 계약\n\n| ID | 조건과 결과 |\n| --- | --- |\n| PREVIEW-001 | 루트 기준 파일 경로 배열을 복사·검증한 뒤 중간 폴더/파일을 create:false로 연다. MD/TXT(대소문자 무관)만 허용하며 경로 탈출·빈 경로·미지원 확장자는 I/O 전에 거부 |\n| PREVIEW-002 | read 권한을 읽기 전/후 확인. 자동 requestPermission 없음. 권한 상실은 session과 연결/목록/미리보기에 반영하며 저장 참조나 원본을 삭제하지 않음 |\n| PREVIEW-003 | domain의 파일당 2MiB 상한 재사용. 빈 파일과 정확히 상한은 허용, 초과는 본문 읽기 전에 거부. 읽은 바이트 수도 확인. 이 단일 파일 보기는 500문서/50MiB 색인을 허용한다는 뜻이 아님 |\n| PREVIEW-004 | TextDecoder UTF-8 fatal. UTF-8 BOM은 제거, CRLF·공백·한글 그대로 유지. 잘못된 UTF-8은 오류로 표시하며 치환 문자로 성공시키지 않음 |\n| PREVIEW-005 | 파일 삭제/폴더로 교체/읽기 실패 구분. 빈 본문은 성공한 0byte 파일에만 해당. getFile 이후 외부 변경에 따른 읽기 오류도 실패로 처리; 원자적 디스크 스냅샷 보장 아님 |\n| PREVIEW-006 | 취소·닫기·새 파일 열기·계정 변경·연결 교체·해제·작업 영역 이탈 이후 늦은 성공/오류는 게시하지 않음. 진행 중인 OS I/O 강제 중단",
+                                          "sourceFolderId":  "case-folder-5",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-13",
+                                                           "reason":  "로컬파일·편집·복구 / 문서읽기·PDF·OCR · 기능 참고",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-15",
+                                          "name":  "animation-replacement.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 제공 로딩·인증 애니메이션 교체 — 2026-11-09\n\n요구206. 사용자 원본은 `C:/Users/sabin/Desktop/animation`의 `loding/FolderVortexLoading.*`, `로그인 애니메이션_최종본/PaperSignupStepper.*`다. 원본 파일·압축 파일은 수정하지 않았다. [범위와 교체 계획](../../planning/animation-replacement.md).\n\n## 바뀐 동작\n\n- 종이10장의 회오리/흡수/흔들림과 폴더 동작을 `MoaLoader`의 실제 구현으로 교체했다. 기본 주기는3600ms, 고리는9초/14초다. 기존 로고 SVG의 선 애니메이션과 관련 import/CSS/keyframe은 제거했다.\n- `PageLoading`·`StatusNotice`·인증/소셜 대기·내비게이션·기존 소비 중인 시안이 같은 로더를 사용한다. 전체 페이지는256px, 작은 대기는96px, 안내 안 장식은64px 기본 크기로 원본 좌표계를 축소한다. 기존 `PageLoading` API와 status/live/busy 문구, 이동 알림의 비차단 우측 하단 위치를 유지한다. portal에는 사이트 읽기 면 색 문맥도 적용했다.\n- 인증의 이전 단계 표시를 공통 `PaperStepper`로 대체했다. 원본의 종이 접기/폴더 넣기3000ms, 뒤로 꺼내 펴기1100ms, sheet 등장·뚜껑·도착 타이밍을 사용한다. 실제 단계가 바뀔 때만 재생하고 입력은 기다리지 않는다.\n- 사이트의 text/muted/surface/active/border/success 토큰에 색을 연결했다. 모아 로고·서체·인증 바탕·버튼과 입력 크기는 유지한다. 실제 입력창을 축소하거나 이메일/비밀번호를 장식 종이에 복제하지 않으며 종이에는 단계 이름만 표시한다.\n- 기존",
+                                          "sourceFolderId":  "case-folder-14",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-15",
+                                                           "reason":  "프론트엔드·UX / 로딩·애니메이션 · 기록",
+                                                           "reviewRequired":  false
+                                                       }
+                                      },
+                                      {
+                                          "id":  "case-doc-16",
+                                          "name":  "setup-report.md",
+                                          "format":  "md",
+                                          "excerpt":  "# 초기 설정 검증 기록\n날짜: 2026-10-23. 작업 루트: E:/project/ai_folder_project.\n\n## 완료\n- taste-skill의 design-taste-frontend 설치. 공식 출처 Leonxlnx/taste-skill, skills-lock.json에 hash.\n- personal-ai-ui / personal-ai-files / personal-ai-api 생성 및 quick_validate.py 모두 통과.\n- 원본 Markdown 7개 사본 SHA256 일치. 원본 D: 문서는 변경하지 않음.\n- pnpm web/domain workspace, Node 버전, TypeScript, Next/React, 환경 변수 예시, Git ignore 및 로컬 main 저장소.\n- AGENTS.md / DESIGN.md / PRD / architecture / guidelines / roadmap / ADR 작성.\n\n## 실행 증거\n- pnpm typecheck: 통과.\n- pnpm lint: 통과. 최종 ESLint 9.39.5 변경 후 재실행 통과.\n- pnpm test: 1개 파일, 6개 테스트 통과(확장자/크기 경계/잘못된 크기).\n- pnpm build: Next 16.4.2 프로덕션 빌드 통과.\n- 프로덕션 localhost:3037 / 및 /api/health HTTP 200, 한글 본문·web-process scope 확인. 검사 후 서버 종료.\n- pnpm peers check: No peer dependency issues found.\n- .env.local / node_modules / .next Git 제외 확인.\n\n## 유지보수와 미검증\nESLint 10은 현재 Next의 react/import/jsx-a11y 플러그인 peer 범위",
+                                          "sourceFolderId":  "case-folder-1",
+                                          "proposal":  {
+                                                           "folderId":  "case-folder-16",
+                                                           "reason":  "배포·운영 / 배포·환경설정 · 기록",
+                                                           "reviewRequired":  false
+                                                       }
+                                      }
+                                  ]
+                },
+    "sources":  [
+                    {
+                        "id":  "case-doc-1",
+                        "source":  "docs/PRD.md",
+                        "sha256":  "22b6460cf809a15955ac99dc31ea754f7f5ced86f8024bf7192b3c614579b138",
+                        "targetFolderId":  "case-folder-2",
+                        "readingPriority":  "먼저 읽기",
+                        "firstReadOrder":  1
+                    },
+                    {
+                        "id":  "case-doc-2",
+                        "source":  "docs/코드_이해하기.md",
+                        "sha256":  "5b342af89dec7c72b23359ee347ff5270d4c5be6a03e68def6b852e4410fd655",
+                        "targetFolderId":  "case-folder-3",
+                        "readingPriority":  "먼저 읽기",
+                        "firstReadOrder":  2
+                    },
+                    {
+                        "id":  "case-doc-3",
+                        "source":  "docs/code-map.md",
+                        "sha256":  "dbfcdea1a75224afe1ed7bd45b84c32262eaa732fcd33c52d78c54df89c7828a",
+                        "targetFolderId":  "case-folder-3",
+                        "readingPriority":  "먼저 읽기",
+                        "firstReadOrder":  3
+                    },
+                    {
+                        "id":  "case-doc-4",
+                        "source":  "docs/모아_전체_코드_흐름_설명서.md",
+                        "sha256":  "c6bab92e21afee28a9d2e442d074a5562e7ec90539dd613ad91448b587cda71c",
+                        "targetFolderId":  "case-folder-3",
+                        "readingPriority":  "먼저 읽기",
+                        "firstReadOrder":  4
+                    },
+                    {
+                        "id":  "case-doc-5",
+                        "source":  "docs/architecture.md",
+                        "sha256":  "1d7738f96fce207ca90fbfb0d86abfa1d1593c0c04ed49ac34fcd84e4144d10b",
+                        "targetFolderId":  "case-folder-4",
+                        "readingPriority":  "먼저 읽기",
+                        "firstReadOrder":  5
+                    },
+                    {
+                        "id":  "case-doc-6",
+                        "source":  "docs/guidelines.md",
+                        "sha256":  "eb2347f4780a7b2b75d598c3a09b75a1b4137e0a45645f1d8249ccdc45b41fbd",
+                        "targetFolderId":  "case-folder-3",
+                        "readingPriority":  "먼저 읽기",
+                        "firstReadOrder":  6
+                    },
+                    {
+                        "id":  "case-doc-7",
+                        "source":  "docs/specs/workflows.md",
+                        "sha256":  "a2a86b9f9db7c661e515f9f88442c3bae8c9eb21c3f9d0c1bea96d2a57318833",
+                        "targetFolderId":  "case-folder-6",
+                        "readingPriority":  "먼저 읽기",
+                        "firstReadOrder":  7
+                    },
+                    {
+                        "id":  "case-doc-8",
+                        "source":  "docs/testing-strategy.md",
+                        "sha256":  "94c3041ff3bd6dd4f04214139b126a1f7dacf2e4cb6c15590badbb051d911d00",
+                        "targetFolderId":  "case-folder-7",
+                        "readingPriority":  "먼저 읽기",
+                        "firstReadOrder":  8
+                    },
+                    {
+                        "id":  "case-doc-9",
+                        "source":  "docs/specs/auth-database-design.md",
+                        "sha256":  "eec1f310f30f6dee97e54479f45a4055af7e2cff4f323588ff8887c589acc696",
+                        "targetFolderId":  "case-folder-8",
+                        "readingPriority":  "기능 참고",
+                        "firstReadOrder":  null
+                    },
+                    {
+                        "id":  "case-doc-10",
+                        "source":  "docs/specs/optional-semantic-search.md",
+                        "sha256":  "7e8a8959e43874d27d056d2319aa958d06765646b409433e07e4a61468af7efe",
+                        "targetFolderId":  "case-folder-9",
+                        "readingPriority":  "기능 참고",
+                        "firstReadOrder":  null
+                    },
+                    {
+                        "id":  "case-doc-11",
+                        "source":  "docs/specs/general-chat.md",
+                        "sha256":  "125a72a306c58629bf30f7698dab2422cc8e1d984e7e9593d9d3dc55f03d83b0",
+                        "targetFolderId":  "case-folder-10",
+                        "readingPriority":  "기능 참고",
+                        "firstReadOrder":  null
+                    },
+                    {
+                        "id":  "case-doc-12",
+                        "source":  "docs/specs/recovery-vault.md",
+                        "sha256":  "6fdd9357cd617659deca06f5a30fe4838df2c151ff77807739a1df09ca52e571",
+                        "targetFolderId":  "case-folder-11",
+                        "readingPriority":  "기능 참고",
+                        "firstReadOrder":  null
+                    },
+                    {
+                        "id":  "case-doc-13",
+                        "source":  "docs/specs/organization-provider-recovery.md",
+                        "sha256":  "ae9be252a833eceeddf625ce61cf5590c20464da726aec0f0cf89091bcb17f8e",
+                        "targetFolderId":  "case-folder-12",
+                        "readingPriority":  "기능 참고",
+                        "firstReadOrder":  null
+                    },
+                    {
+                        "id":  "case-doc-14",
+                        "source":  "docs/specs/source-file-preview.md",
+                        "sha256":  "b19a8f3142ad0fd418ac5ef03afcbc5498b56531910820c2987761579dea1e5e",
+                        "targetFolderId":  "case-folder-13",
+                        "readingPriority":  "기능 참고",
+                        "firstReadOrder":  null
+                    },
+                    {
+                        "id":  "case-doc-15",
+                        "source":  "docs/verification/animation-replacement/README.md",
+                        "sha256":  "b4a836acab2c9f6ea5fdb76b8a6fba893b052daf9e5c83324a64195f36a9fe1f",
+                        "targetFolderId":  "case-folder-15",
+                        "readingPriority":  "기록",
+                        "firstReadOrder":  null
+                    },
+                    {
+                        "id":  "case-doc-16",
+                        "source":  "docs/setup-report.md",
+                        "sha256":  "f62e15be0ae3b7995ba8e42c910aa546906df6a35e06751fbca5ceb808a69365",
+                        "targetFolderId":  "case-folder-16",
+                        "readingPriority":  "기록",
+                        "firstReadOrder":  null
+                    }
+                ]
+}

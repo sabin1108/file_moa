@@ -25,11 +25,11 @@ function SampleEntryCreation({ files, path, disabled, onCreated }: {
     onCreated={onCreated} storageNote="이 탭의 예시 자료에만 만듭니다. 탭을 닫으면 임시 보관이 끝납니다." />;
 }
 
-export function SampleFilesWorkspace({ sourceCatalog, store }: { sourceCatalog: SampleCatalog; store: SampleWorkspaceStore }) {
+export function SampleFilesWorkspace({ sourceCatalog, store, guided = false, initialPath }: { sourceCatalog: SampleCatalog; store: SampleWorkspaceStore; guided?: boolean; initialPath?: readonly string[] }) {
   const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
   const [files] = useState(() => new SampleFileController(sourceCatalog, store));
   const picker = useSyncExternalStore(files.managed.picker.subscribe, files.managed.picker.getSnapshot, files.managed.picker.getServerSnapshot);
-  const [path, setPath] = useState<string[]>(["받은 자료"]);
+  const [path, setPath] = useState<string[]>([...(initialPath ?? ["받은 자료"])]);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const state = files.files();
@@ -56,10 +56,10 @@ export function SampleFilesWorkspace({ sourceCatalog, store }: { sourceCatalog: 
       onSelectPrevious={() => {}}
       footer={<span>{path.at(-1) ?? "예시 자료"} · {listing.entries.length}개 항목 · {state.selected.length}개 선택</span>}
       preview={<FilePreviewPane open={!!preview} onClose={() => setPreviewId(null)}>
-        {preview && <SampleDocumentPreview document={preview} headingRef={heading} assetId={previewNode?.assetId} onClose={() => setPreviewId(null)}
+        {preview && <SampleDocumentPreview document={preview} headingRef={heading} assetId={guided ? null : previewNode?.assetId} onClose={() => setPreviewId(null)}
           onEdit={!disabled && /\.(md|txt)$/i.test(preview.name) ? () => { void files.managed.open({ kind: "edit", source: previewNode!.path.slice(0, -1), names: [preview.name], destination: [] }); } : undefined} />}
       </FilePreviewPane>}>
-      <p>파일 작업은 이 탭의 예시 사본에 적용됩니다. AI 질문·정리는 전송에 동의한 현재 자료의 내용과 위치를 사용합니다.</p>
+      <p>{guided ? "실제 분류 사례의 대표 문서 16개입니다. 변경은 이 탭의 체험 자료에만 반영됩니다. 채팅은 준비된 선택형 안내이며 AI를 호출하지 않습니다." : "파일 작업은 이 탭의 예시 사본에 적용됩니다. AI 질문·정리는 전송에 동의한 현재 자료의 내용과 위치를 사용합니다."}</p>
       {snapshot.expired && <StatusNotice state="attention" title="샘플 세션이 만료됐어요" action={<a href="/demo/start">새 세션 시작</a>} />}
       {snapshot.notice && <StatusNotice state="attention" title="샘플 안내" detail={snapshot.notice} compact={snapshot.notice.startsWith("이 탭에서 보관한")} />}
       {snapshot.state.phase === "review" && <StatusNotice state="attention" title="채팅의 정리 계획 검토를 먼저 마치거나 취소해 주세요." />}
