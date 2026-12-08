@@ -75,13 +75,15 @@ export function GuidedSampleConversation({ catalog, store }: { catalog: SampleCa
       intro={<div className={styles.intro}><h2>읽을 문서부터, 함께 정리해 볼까요?</h2>
         <p>실제 프로젝트 문서 {GUIDED_CASE.totalDocuments}개를 분류한 사례에서 대표 {catalog.documents.length}개를 골랐어요. 기존 채팅처럼 입력창에서 예시 질문을 골라 보내 보세요.</p></div>}
       scope={<div className={styles.caption}>예시 질문 · 준비된 답변 · AI 호출 없음
-        <ConversationTaskControls mode={state.mode} disabled={disabled} onChoose={kind => { tasks(); choose(kind); }} />
         <button type="button" className={actionClasses("ghost")} onClick={replayWorkspaceTour}>사용 방법 다시 보기</button>
+        <details><summary>자료·대화 설정</summary>
+        <ConversationTaskControls mode={state.mode} disabled={disabled} onChoose={kind => { tasks(); choose(kind); }} />
         {state.messages.length > 0 && <button type="button" className={actionClasses("ghost")} disabled={disabled} onClick={() => { setChoiceId(null); store.dispatch({ type: "reset" }); }}>체험 처음부터 다시 보기</button>}
         <details className={styles.evidence}><summary>이 체험의 실제 사례와 범위</summary>
           <p>{GUIDED_CASE.sourceDate} 사례: 전체 {GUIDED_CASE.totalDocuments}개 = 먼저 읽기 {GUIDED_CASE.firstRead}개 + 기능 참고 {GUIDED_CASE.reference}개 + 기록 {GUIDED_CASE.history}개.</p>
           <p>AI 제안 {GUIDED_CASE.aiProposals}개와 도우미 보완 {GUIDED_CASE.manualClassifications}개를 합친 분류입니다. 기존 제안 {GUIDED_CASE.correctedProposals}개를 수정했어요. 이 체험의 보류 1개는 검토 과정을 설명하기 위해 재구성했습니다.</p>
           <p>지금은 대표 {catalog.documents.length}개의 짧은 발췌로 과정을 체험합니다. 준비된 결과를 새 AI 응답으로 표시하지 않으며, 전체 정확도와 업무 시간 절감은 측정하지 않았습니다.</p>
+        </details>
         </details>
       </div>}
       notice={<>{notice && <StatusNotice state="attention" title="체험 안내" detail={notice} />}
