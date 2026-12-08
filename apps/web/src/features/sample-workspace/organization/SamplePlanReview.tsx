@@ -9,11 +9,12 @@ import { sampleChangePlan, type SampleAction, type SampleState } from "../sample
 import styles from "../sample-workspace.module.css";
 import { SampleDestinationPicker } from "./SampleDestinationPicker";
 
-export function SamplePlanReview({ catalog, state, disabled, dispatch }: {
+export function SamplePlanReview({ catalog, state, disabled, dispatch, prepared = false }: {
   catalog: SampleCatalog;
   state: SampleState;
   disabled: boolean;
   dispatch: (action: SampleAction) => void;
+  prepared?: boolean;
 }) {
   const [browsingId, setBrowsingId] = useState<string | null>(null);
   const documents = catalog.documents.filter(document => state.selected.includes(document.id));
@@ -32,7 +33,7 @@ export function SamplePlanReview({ catalog, state, disabled, dispatch }: {
         <div>
           <h2 id="sample-review-title">분류 계획 검토</h2>
           <p>
-            {state.organization
+            {prepared ? "준비된 사례 · AI 호출 없음" : state.organization
               ? `AI 내용 분석 · ${state.organization.model} · 사용 토큰 ${state.organization.usage.totalTokens}개`
               : state.ai
                 ? `AI 제안 · ${state.ai.model} · 사용 토큰 ${state.ai.usage.totalTokens}개`

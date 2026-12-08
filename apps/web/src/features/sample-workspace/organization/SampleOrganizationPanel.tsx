@@ -17,14 +17,16 @@ import { sampleActiveCatalog } from "../sample-state";
 import { organizationPathSchema } from "../../../shared/organization";
 import { SamplePlanReview } from "./SamplePlanReview";
 import styles from "../../local-folders/organization/organization-preparation.module.css";
+import { WorkflowStepper } from "../../../components/ui/WorkflowStepper";
 
-export function SampleOrganizationPanel({ catalog, store, provider, onReply, onTransmit, disabled }: {
+export function SampleOrganizationPanel({ catalog, store, provider, onReply, onTransmit, disabled, prepared = false }: {
   catalog: SampleCatalog;
   store: SampleWorkspaceStore;
   provider: string | null;
   onReply: (text: string) => void;
   onTransmit: () => void;
   disabled: boolean;
+  prepared?: boolean;
 }) {
   const controller = store.organization;
   const state = useSyncExternalStore(controller.subscribe, controller.getSnapshot, controller.getServerSnapshot);
@@ -44,6 +46,8 @@ export function SampleOrganizationPanel({ catalog, store, provider, onReply, onT
   const tellPrompt = () => store.dispatch({ type: "conversation", author: "assistant", text: `${organizationConversationPrompt(controller.getSnapshot()).title}\n${organizationConversationPrompt(controller.getSnapshot()).text}` });
 
   return <section data-sample-preparation className={styles.preparation} aria-label="예시 자료 정리">
+    <WorkflowStepper steps={[{ id: "scope", label: "자료 범위" }, { id: "basis", label: "정리 기준" }, { id: "destination", label: "목적지" }, { id: "confirm", label: "자료 확인" }, { id: "review", label: "계획 검토" }, { id: "result", label: "결과" }]}
+      current={sample.phase === "result" ? "result" : planning ? "review" : state.conversationStep === "coverage" ? "scope" : state.conversationStep ?? "confirm"} label="자료 정리 진행 단계" />
     <p className={styles.note}>예시 자료와 복구 기능이 준비되어 있어요. 이 체험에서는 샘플만 바뀌며 개인 폴더를 연결하지 않습니다.</p>
     {!planning && !state.snapshot && <form className={styles.basis} onSubmit={event => {
       event.preventDefault();
@@ -62,6 +66,7 @@ export function SampleOrganizationPanel({ catalog, store, provider, onReply, onT
       controller.backConversation(); tellPrompt();
     }}>이전 질문</button>}
     {!planning && <OrganizationConversationView state={state} folderName="예시 자료"
+      replySuggestions={prepared && state.conversationStep === "basis" ? ["담당 업무와 읽기 우선순위로 나눠줘"] : undefined}
       files={{ available: true, phase: "idle", result: null, requestedPath: [], stale: false, issue: null, selectedNames: [], query: "", searchOpen: false, selectionOpen: false }}
       onReply={onReply} onChooseFolder={() => void controller.browse(state.conversationStep === "destination" ? "destination" : "scope")} />}
     {questioning && <>
@@ -72,13 +77,13 @@ export function SampleOrganizationPanel({ catalog, store, provider, onReply, onT
     </>}
     {state.snapshot && !state.conversationStep && !questioning && !planning && sample.phase !== "result" && <section aria-label="전송 전 예시 자료 확인" className={styles.snapshot}>
       <button type="button" className={actionClasses("secondary")} disabled={busy} onClick={() => setSelecting(true)}>자료 선택 · {state.selectedIds.length} / {state.snapshot.documents.length}개 · 발췌 확인</button>
-      <p>{provider ?? "외부 AI"}에 선택한 예시 자료의 이름·경로·발췌와 정리 조건을 보냅니다. 발췌 {characters.toLocaleString()}자.</p>
+      <p>{prepared ? "준비된 분류 사례로 계획을 확인합니다. 외부 전송과 AI 호출은 없습니다." : `${provider ?? "외부 AI"}에 선택한 예시 자료의 이름·경로·발췌와 정리 조건을 보냅니다.`} 발췌 {characters.toLocaleString()}자.</p>
       {selectionIssue && <p role="alert">최대 {SAMPLE_ORGANIZATION_LIMITS.documents}개·{SAMPLE_ORGANIZATION_LIMITS.excerptCharacters.toLocaleString()}자까지 선택해 주세요.</p>}
-      <label className={styles.check}><input type="checkbox" data-demo-ai-consent checked={!!state.consentKey && acceptedProvider === provider} disabled={busy || !provider || selectionIssue}
-        onChange={event => { controller.consent(event.target.checked); setAcceptedProvider(event.target.checked ? provider : null); }} />선택한 발췌와 정리 조건의 외부 AI 전송에 동의해요.</label>
-      <button type="button" className={actionClasses("primary")} disabled={busy || !provider || !state.consentKey || acceptedProvider !== provider || selectionIssue} onClick={onTransmit}>확인한 자료를 AI에 전송</button>
+      {!prepared && <label className={styles.check}><input type="checkbox" data-demo-ai-consent checked={!!state.consentKey && acceptedProvider === provider} disabled={busy || !provider || selectionIssue}
+        onChange={event => { controller.consent(event.target.checked); setAcceptedProvider(event.target.checked ? provider : null); }} />선택한 발췌와 정리 조건의 외부 AI 전송에 동의해요.</label>}
+      <button type="button" className={actionClasses("primary")} disabled={busy || selectionIssue || (!prepared && (!provider || !state.consentKey || acceptedProvider !== provider))} onClick={onTransmit}>{prepared ? "준비된 분류 계획 보기" : "확인한 자료를 AI에 전송"}</button>
     </section>}
-    {planning && <SamplePlanReview catalog={sampleActiveCatalog(catalog, sample)} state={sample} disabled={busy} dispatch={action => {
+    {planning && <SamplePlanReview prepared={prepared} catalog={sampleActiveCatalog(catalog, sample)} state={sample} disabled={busy} dispatch={action => {
       store.dispatch(action);
       if (action.type === "back") { controller.backConversation(); tellPrompt(); }
     }} />}

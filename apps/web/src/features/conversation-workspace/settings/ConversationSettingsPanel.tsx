@@ -7,7 +7,7 @@ import type { UsageSummary } from "../../../shared/ai-usage";
 import { AI_DAILY_LIMITS } from "../../../shared/ai-daily-limits";
 import styles from "../conversation-options.module.css";
 
-export function ConversationSettingsPanel({ includeMemory, onIncludeMemory, projectId, onProjectId, canUseMemory, disabled, provider, temporary, onStorage, onReplayTour, readUsage, storageDescription, dailyLimit = AI_DAILY_LIMITS.live }: {
+export function ConversationSettingsPanel({ includeMemory, onIncludeMemory, projectId, onProjectId, canUseMemory, disabled, provider, temporary, onStorage, onReplayTour, readUsage, storageDescription, dailyLimit = AI_DAILY_LIMITS.live, preparedDemo = false }: {
   includeMemory: boolean;
   onIncludeMemory: (enabled: boolean) => void;
   projectId: string;
@@ -21,8 +21,10 @@ export function ConversationSettingsPanel({ includeMemory, onIncludeMemory, proj
   readUsage?: () => Promise<UsageSummary | null>;
   storageDescription?: string;
   dailyLimit?: number;
+  preparedDemo?: boolean;
 }) {
   return <div className={styles.settings} aria-label="대화 설정 내용">
+    {preparedDemo && <p>준비된 사례로 체험합니다. AI 호출·외부 전송·토큰 사용이 없으며 기록은 이 탭에만 보관합니다.</p>}
     <section>
       <SettingRow
         title={temporary ? "대화 저장 꺼짐" : "대화 저장 켜짐"}
@@ -31,7 +33,7 @@ export function ConversationSettingsPanel({ includeMemory, onIncludeMemory, proj
         <button type="button" className={actionClasses("secondary")} onClick={onStorage}>저장 설정</button>
       </SettingRow>
     </section>
-    <section>
+    {!preparedDemo && <section>
       <label className={styles.toggle}>
         <span>
           <strong>내 정보 참고</strong>
@@ -45,9 +47,9 @@ export function ConversationSettingsPanel({ includeMemory, onIncludeMemory, proj
           onChange={event => onIncludeMemory(event.target.checked)}
         />
       </label>
-    </section>
+    </section>}
     {onReplayTour && <button type="button" className={actionClasses("secondary")} disabled={disabled} onClick={onReplayTour}>사용 방법 다시 보기</button>}
-    <details className={styles.advanced}>
+    {!preparedDemo && <details className={styles.advanced}>
       <summary>고급 설정 및 이용 정보</summary>
       <section>
         <h3>프로젝트별 기억</h3>
@@ -84,6 +86,6 @@ export function ConversationSettingsPanel({ includeMemory, onIncludeMemory, proj
       </dl>
       <p>서버 공유 한도로 더 일찍 제한될 수 있습니다. 중지·실패도 횟수에 포함되고 이미 발생한 비용은 남을 수 있어요. 기억을 자동 추출하지 않습니다.</p>
       {readUsage && <><h3>사용량·요청 내역</h3><UsageView read={readUsage} /></>}
-    </details>
+    </details>}
   </div>;
 }

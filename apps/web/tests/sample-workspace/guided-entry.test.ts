@@ -6,22 +6,44 @@ import { GuidedSampleConversation } from "../../src/features/sample-workspace/gu
 import { GUIDED_CATALOG } from "../../src/features/sample-workspace/guided/guided-case";
 import { SampleWorkspaceStore } from "../../src/features/sample-workspace/sample-workspace-store";
 import { POST } from "../../src/app/demo/stream/route";
+import { SampleConversation } from "../../src/features/sample-workspace/conversation/SampleConversation";
+import { preparedAnswer, preparedOrganization } from "../../src/features/sample-workspace/guided/prepared-actions";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push() {} }), usePathname: () => "/demo", useSearchParams: () => new URLSearchParams() }));
 
 describe("guided public entry", () => {
-  it("keeps the shared composer with read-only input and example choices inside it", () => {
+  it("retains the original task introduction rather than a separate guided workflow", () => {
     const store = new SampleWorkspaceStore(GUIDED_CATALOG, { kind: "sample", id: "render", version: "1", expiresAt: Date.now() + 3_600_000 });
     const html = renderToStaticMarkup(createElement(GuidedSampleConversation, { catalog: GUIDED_CATALOG, store }));
-    expect(html).toContain("398");
-    expect(html.replace(/<!--.*?-->/g, "")).toContain("대표 16개");
-    const composer = html.match(/<form\b[^>]*data-tour="composer"[\s\S]*?<\/form>/)?.[0];
-    expect(composer).toBeDefined();
-    expect(composer).toMatch(/<textarea\b[^>]*readonly=""/i);
-    expect(composer).toContain("문서를 담당 업무별로 정리할래요");
-    expect(composer).toContain("보내기");
-    expect(html.replace(composer ?? "", "")).not.toContain("문서를 담당 업무별로 정리할래요");
+    expect(html).toContain("어떤 작업을 시작할까요?");
+    for (const task of ["일반 대화", "자료 찾기", "자료 정리", "자료로 질문"]) expect(html).toContain(task);
+    expect(html).not.toContain("대표 문서 16개로 체험");
+    expect(html).not.toContain("담당 업무와 읽기 우선순위로 분류");
     expect(html).not.toContain("전송에 동의");
+  });
+
+  it("uses the original conversation with prepared actions at the provider seam", () => {
+    const store = new SampleWorkspaceStore(GUIDED_CATALOG, { kind: "sample", id: "adapter", version: "1", expiresAt: Date.now() + 3_600_000 });
+    const view = GuidedSampleConversation({ catalog: GUIDED_CATALOG, store });
+    expect(view.type).toBe(SampleConversation);
+    expect(view.props).toMatchObject({ catalog: GUIDED_CATALOG, store, prepared: true,
+      answerAction: preparedAnswer, organizeAction: preparedOrganization });
+  });
+
+  it("fills the existing composer with read-only example answers after task selection", () => {
+    const store = new SampleWorkspaceStore(GUIDED_CATALOG, { kind: "sample", id: "composer", version: "1", expiresAt: Date.now() + 3_600_000 },
+      () => ({ getItem: () => null, setItem: () => {} }));
+    const off = store.subscribe(() => {});
+    try {
+      store.dispatch({ type: "mode", mode: "chat" });
+      vi.spyOn(store, "getServerSnapshot").mockImplementation(store.getSnapshot);
+      const html = renderToStaticMarkup(createElement(GuidedSampleConversation, { catalog: GUIDED_CATALOG, store }));
+      const composer = html.match(/<form\b[^>]*data-tour="composer"[\s\S]*?<\/form>/)?.[0];
+      expect(composer).toBeDefined();
+      expect(composer).toMatch(/<textarea\b[^>]*readonly=""/i);
+      expect(composer).toContain("예시 답변 선택");
+      expect(composer).toContain("보내기");
+    } finally { off(); vi.restoreAllMocks(); }
   });
 
   it("closes the former paid entry without needing keys, database or cookies", async () => {
