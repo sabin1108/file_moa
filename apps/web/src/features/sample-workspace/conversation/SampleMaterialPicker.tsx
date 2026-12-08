@@ -33,7 +33,7 @@ export function SampleMaterialPicker({ catalog, store, onClose, purpose = "quest
       <button type="button" className={actionClasses("ghost")} disabled={disabled} onClick={() => select([])}>전체 선택 해제</button>
       <button type="button" className={actionClasses("primary")} disabled={disabled || !selected.length} onClick={onClose}>선택한 {selected.length}개로 {purpose === "organize" ? "정리 계속하기" : "질문하기"}</button>
     </div>
-    <ul className={styles.documents} aria-label="자료별 발췌와 선택">{visible.map(document => <li key={document.id}>
+    <ul className={styles.documents} data-inline={inline || undefined} aria-label="자료별 발췌와 선택">{visible.map(document => <li key={document.id}>
       <SourceFileRow name={document.name} selecting selected={selected.includes(document.id)} previewing={preview === document.id} selectionDisabled={disabled} previewDisabled={false}
         onToggle={() => toggle(document.id)} onLongSelect={() => toggle(document.id)} onPreview={() => setPreview(preview === document.id ? null : document.id)} />
       <p className={styles.note}>{sampleFolderPath(active, state.locations[document.id]).join(" / ")}</p>

@@ -115,6 +115,7 @@
   max-height: 52dvh;
   overflow-y: auto;
 }
+.documents[data-inline="true"] { max-height: 28dvh; }
 .documents > li,
 .findDocuments > li {
   padding-block: var(--ui-space-2);
