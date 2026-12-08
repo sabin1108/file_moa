@@ -39,7 +39,7 @@ export function guidedNextActions(catalog: SampleCatalog, state: SampleState, id
   const step = (value: number): SampleAction => ({ type: "guide", step: value, dismissed: true });
   if (["organize", "find", "grounded", "chat"].includes(id)) {
     const mode = id as "organize" | "find" | "grounded" | "chat";
-    const prompt = mode === "organize" ? "어느 범위로 체험할까요? 실제 398개 문서 사례에서 고른 대표 문서입니다."
+    const prompt = mode === "organize" ? "좋아요. 먼저 함께 정리할 자료를 골라볼게요. 실제 398개 문서 사례에서 고른 대표 자료예요."
       : mode === "find" ? "찾을 주제를 선택해 주세요. 현재 체험 문서의 이름·본문에서 검색합니다."
         : mode === "grounded" ? "어떤 문서를 확인할까요? 선택한 문서의 현재 발췌를 보여드립니다."
           : "궁금한 내용을 골라 주세요. 이 대화는 미리 준비된 서비스 안내입니다.";
@@ -49,10 +49,10 @@ export function guidedNextActions(catalog: SampleCatalog, state: SampleState, id
     const documents = sampleActiveCatalog(catalog, state).documents.filter(d => GUIDED_TARGETS[d.id]);
     const coreIds = new Set(catalog.documents.slice(0, 8).map(d => d.id));
     const ids = (id === "scope-core" ? documents.filter(d => coreIds.has(d.id)) : documents).map(d => d.id);
-    return [user, { type: "select", ids }, step(2), reply(`${ids.length}개 문서를 골랐어요. 어떤 기준으로 나눌까요? 원본 대신 이 탭의 체험 자료만 바뀝니다.`)];
+    return [user, { type: "select", ids }, step(2), reply(`${ids.length}개 문서를 함께 살펴볼게요. 지금 읽을 문서와 나중에 참고할 기록을 구분하면서, 담당 업무에 맞춰 묶어볼까요?`)];
   }
-  if (id === "basis-role") return [user, step(3), reply("담당 업무 → 세부 주제 → 읽기 우선순위로 나누겠습니다. 다음 단계는 실제 사례의 검토 결과를 불러옵니다. 외부 AI에 전송하거나 새 답변을 생성하지 않습니다.")];
-  if (id === "view-plan") return [user, { type: "propose" }, step(4), reply("준비된 계획입니다. 목적지와 분류 근거를 살펴보세요. 담당을 확인해야 하는 문서는 목적지를 직접 정해야 적용할 수 있어요.")];
+  if (id === "basis-role") return [user, step(3), reply("좋아요. 담당 업무별로 묶은 뒤 세부 주제와 읽기 순서를 나눌게요. 먼저 준비된 분류 계획을 보고, 애매한 문서는 함께 확인해 봐요.")];
+  if (id === "view-plan") return [user, { type: "propose" }, step(4), reply("분류 계획을 가져왔어요. 여러 기능을 함께 다룬 기술 경계 문서 하나는 담당 확인이 필요해요. 분류를 확인하면 정리 전후 모습을 비교할 수 있어요.")];
   if (id === "undo") return [user, { type: "undo" }, step(1)];
   if (id.startsWith("find-")) return [{ type: "sample-reply", mode: "find", question: id === "find-auth" ? "인증" : "복구",
     selectedIds: sampleActiveCatalog(catalog, state).documents.map(d => d.id), referenceYear: 2026 }];

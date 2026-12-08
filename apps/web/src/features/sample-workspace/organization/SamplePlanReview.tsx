@@ -41,7 +41,9 @@ export function SamplePlanReview({ catalog, state, disabled, dispatch }: {
           </p>
         </div>
       </div>
-      {plan && <FileChangePlanView plan={plan} folderName="샘플 자료" />}
+      {plan && <div className={styles.reviewBody} data-sample-review-body>
+        <FileChangePlanView plan={plan} folderName="샘플 자료" comparisonScroll="page" />
+      </div>}
       <details className={styles.destinations} open={unresolved > 0}>
         <summary>자료별 목적지 조정 · {documents.length}개</summary>
         {documents.map(document => (

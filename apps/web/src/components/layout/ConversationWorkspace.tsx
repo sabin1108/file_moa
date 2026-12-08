@@ -47,6 +47,7 @@ export function ConversationWorkspace({
   collapseBeforeMessageId,
   onChooseTask,
   replyLabel = "답변 반영 완료 · 다음 안내",
+  gentleTransitions = false,
 }: {
   messages: readonly ConversationMessage[];
   draft: string;
@@ -84,6 +85,7 @@ export function ConversationWorkspace({
   collapseBeforeMessageId?: string;
   onChooseTask?: () => void;
   replyLabel?: string;
+  gentleTransitions?: boolean;
 }) {
   const trigger = useRef<HTMLElement | null>(null);
   const closePanel = () => onPanelChange(false);
@@ -98,6 +100,7 @@ export function ConversationWorkspace({
   }, panelModal);
   const composing = useRef(false);
   const thread = useRef<HTMLDivElement>(null);
+  const previousFocus = useRef(focusMessageId);
   const follow = useRef(true);
   const hasInteraction = interaction != null;
   const latestTextLength = messages.at(-1)?.text.length;
@@ -116,9 +119,15 @@ export function ConversationWorkspace({
     if (!focusMessageId || !thread.current) return;
     const current = thread.current.querySelector<HTMLElement>('[data-current-reply="true"]');
     if (!current) return;
+    const introduced = gentleTransitions && !!previousFocus.current && previousFocus.current !== focusMessageId;
+    previousFocus.current = focusMessageId;
+    const move = introduced && !matchMedia("(prefers-reduced-motion: reduce)").matches;
     const top = current.getBoundingClientRect().top - thread.current.getBoundingClientRect().top + thread.current.scrollTop - 16;
-    thread.current.scrollTo({ top, behavior: "instant" });
-  }, [focusMessageId, pending]);
+    thread.current.scrollTo({ top, behavior: move ? "smooth" : "instant" });
+    const animation = move ? current.animate([{ transform: "translateY(6px)" }, { transform: "translateY(0)" }],
+      { duration: 220, easing: "cubic-bezier(.22, 1, .36, 1)" }) : undefined;
+    return () => animation?.cancel();
+  }, [focusMessageId, pending, gentleTransitions]);
 
   useEffect(() => {
     if (hasInteraction || !messages.length) return;
@@ -163,6 +172,7 @@ export function ConversationWorkspace({
       data-conversation-workspace
       data-panel-open={panelOpen}
       data-focused-task={focusIndex >= 0}
+      data-gentle-transitions={gentleTransitions || undefined}
     >
       <section className={styles.conversation} aria-label="대화 작업 공간">
         <div className={styles.toolbar}>

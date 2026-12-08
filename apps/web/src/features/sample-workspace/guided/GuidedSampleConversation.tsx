@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ConversationWorkspace } from "../../../components/layout/ConversationWorkspace";
 import { WorkspaceShell } from "../../../components/layout/WorkspaceShell";
 import { WorkflowStepper } from "../../../components/ui/WorkflowStepper";
+import { WorkflowTransition } from "../../../components/ui/WorkflowTransition";
 import { actionClasses } from "../../../components/ui/action-classes";
 import { StatusNotice } from "../../../components/ui/feedback/StatusNotice";
 import type { SampleCatalog } from "../../../shared/sample-contract";
@@ -54,6 +55,7 @@ export function GuidedSampleConversation({ catalog, store }: { catalog: SampleCa
   return <WorkspaceShell title="모아 체험" active="chat" mode="sample" quickMenu={false}
     folderTree={<SampleFolderTree catalog={activeCatalog} path={browsePath ?? state.path} onOpen={openFolder} />}>
     <ConversationWorkspace messages={state.messages} draft="" onDraftChange={() => {}} onSend={() => {}} canSend={false} showComposer={false}
+      gentleTransitions
       panelOpen={panelOpen} onPanelChange={setPanelOpen} onChooseTask={disabled ? undefined : tasks}
       focusMessageId={state.messages.filter(m => m.author === "assistant").at(-1)?.id}
       replyLabel="준비된 안내" panelLabel="자료 보기" panelTitle="체험 자료"
@@ -62,13 +64,15 @@ export function GuidedSampleConversation({ catalog, store }: { catalog: SampleCa
       scope={<p className={styles.caption}>선택형 사례 체험 · 새 AI 호출 없음 · 변경은 이 탭의 가상 자료에만 반영</p>}
       notice={<>{notice && <StatusNotice state="attention" title="체험 안내" detail={notice} />}
         {expired && <StatusNotice state="attention" title="체험 시간이 끝났어요" action={<a href="/demo/start?intro=done">새 체험 시작</a>} />}</>}
-      interaction={<div className={styles.interaction}>
+      interaction={<WorkflowTransition resize={false} enabled={ready} step={state.messages.at(-1)?.id ?? "intro"} className={styles.interaction}>
         {state.mode === "organize" && <WorkflowStepper steps={steps} current={current} label="선택형 정리 체험 단계" />}
         {state.phase === "review" && state.mode === "organize" ? <>
           {unresolved.length > 0 && <div className={styles.confirm}>
             <p>전체 구조를 다루는 문서는 한 기능으로 묶기 어려웠어요. 기술 경계 문서는 ‘개발구조·공통규칙’ 담당으로 확인해 주세요.</p>
             <button type="button" className={actionClasses("secondary")} disabled={disabled} onClick={() => {
               for (const id of unresolved) if (GUIDED_TARGETS[id]) store.dispatch({ type: "destination", id, folderId: GUIDED_TARGETS[id] });
+              store.dispatch({ type: "conversation", author: "user", text: "기술 경계 문서는 개발구조·공통규칙으로 분류할게요." });
+              store.dispatch({ type: "conversation", author: "assistant", text: "담당을 확인했어요. 아래에서 현재 위치와 정리 후 모습을 함께 볼 수 있어요. 괜찮다면 이 계획으로 체험 자료를 정리해 보세요." });
             }}>보류 문서의 담당 확인</button>
           </div>}
           <SamplePlanReview catalog={activeCatalog} state={state} disabled={disabled} dispatch={dispatch} />
@@ -90,7 +94,7 @@ export function GuidedSampleConversation({ catalog, store }: { catalog: SampleCa
           <p>지금은 대표 {catalog.documents.length}개의 짧은 발췌로 과정을 체험합니다. 준비된 결과를 새 AI 응답으로 표시하지 않으며, 전체 정확도와 업무 시간 절감은 측정하지 않았습니다.</p>
         </details>
         {state.messages.length > 0 && <button type="button" className={actionClasses("ghost")} disabled={disabled} onClick={() => store.dispatch({ type: "reset" })}>체험 처음부터 다시 보기</button>}
-      </div>}
+      </WorkflowTransition>}
       panel={preview ? <SampleDocumentPreview document={preview} headingRef={heading} assetId={null} onClose={() => setPreviewId(null)} />
         : <SampleFolderPanel catalog={activeCatalog} state={{ locations: state.locations, selected: [], phase: state.phase }} path={browsePath ?? state.path}
           onOpen={openFolder} onPreview={setPreviewId} onToggle={() => {}} disabled={disabled} />}

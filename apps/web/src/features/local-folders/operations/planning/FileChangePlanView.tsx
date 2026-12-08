@@ -18,10 +18,12 @@ export function FileChangePlanView({
   plan,
   folderName,
   executionStarted = false,
+  comparisonScroll = "contained",
 }: {
   plan: FileChangePlan;
   folderName: string;
   executionStarted?: boolean;
+  comparisonScroll?: "contained" | "page";
 }) {
   const pathLabel = (path: readonly string[]) =>
     [folderName, ...path].join(" / ");
@@ -56,6 +58,7 @@ export function FileChangePlanView({
           </div>
         )}
       <FileChangeComparison
+        scrollMode={comparisonScroll}
         rootName={folderName}
         operation={plan.operation === "classify" ? null : plan.operation}
         changes={plan.rows.map((row) => ({

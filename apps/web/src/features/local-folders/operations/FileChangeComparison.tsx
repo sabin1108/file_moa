@@ -16,10 +16,12 @@ export function FileChangeComparison({
   changes,
   rootName,
   operation,
+  scrollMode = "contained",
 }: {
   changes: readonly PathChange[];
   rootName: string;
   operation: "copy" | "move" | null;
+  scrollMode?: "contained" | "page";
 }) {
   const [view, setView] = useState<"before" | "after">("after");
   const [all, setAll] = useState(false);
@@ -31,6 +33,7 @@ export function FileChangeComparison({
       className={styles.preview}
       aria-label="현재와 정리 후 폴더 비교"
       data-file-change-comparison
+      data-comparison-scroll={scrollMode}
     >
       <p className={styles.caption}>
         선택 항목 {changes.length}개 · 제안·검토 시점의 구조
@@ -53,7 +56,7 @@ export function FileChangeComparison({
         </button>
       </div>
       <div className={styles.comparison} data-view={view}>
-        <section tabIndex={0} aria-label="현재 구조 미리보기">
+        <section tabIndex={scrollMode === "contained" ? 0 : undefined} aria-label="현재 구조 미리보기">
           <h3>현재</h3>
           <PathTree
             rootName={rootName}
@@ -61,7 +64,7 @@ export function FileChangeComparison({
             label="현재 폴더 구조"
           />
         </section>
-        <section tabIndex={0} aria-label="도착 구조 미리보기">
+        <section tabIndex={scrollMode === "contained" ? 0 : undefined} aria-label="도착 구조 미리보기">
           <h3>
             {operation
               ? `${operation === "copy" ? "복사" : "이동"} 후 예상 구조`

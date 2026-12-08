@@ -26,6 +26,11 @@
   font-size: 14px;
   font-weight: 600;
 }
+.preview[data-comparison-scroll="page"] .comparison > section {
+  max-height: none;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
 .tree,
 .tree ul {
   list-style: none;
