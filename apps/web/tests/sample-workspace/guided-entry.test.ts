@@ -10,13 +10,17 @@ import { POST } from "../../src/app/demo/stream/route";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push() {} }), usePathname: () => "/demo", useSearchParams: () => new URLSearchParams() }));
 
 describe("guided public entry", () => {
-  it("renders choices using the shared conversation, without a free text composer or transfer consent", () => {
+  it("keeps the shared composer with read-only input and example choices inside it", () => {
     const store = new SampleWorkspaceStore(GUIDED_CATALOG, { kind: "sample", id: "render", version: "1", expiresAt: Date.now() + 3_600_000 });
     const html = renderToStaticMarkup(createElement(GuidedSampleConversation, { catalog: GUIDED_CATALOG, store }));
     expect(html).toContain("398");
     expect(html.replace(/<!--.*?-->/g, "")).toContain("대표 16개");
-    expect(html).toContain("다음 답변 선택");
-    expect(html).not.toContain("<textarea");
+    const composer = html.match(/<form\b[^>]*data-tour="composer"[\s\S]*?<\/form>/)?.[0];
+    expect(composer).toBeDefined();
+    expect(composer).toMatch(/<textarea\b[^>]*readonly=""/i);
+    expect(composer).toContain("문서를 담당 업무별로 정리할래요");
+    expect(composer).toContain("보내기");
+    expect(html.replace(composer ?? "", "")).not.toContain("문서를 담당 업무별로 정리할래요");
     expect(html).not.toContain("전송에 동의");
   });
 
@@ -37,5 +41,11 @@ describe("guided public entry", () => {
       expect(source).toContain("catalog={GUIDED_CATALOG}");
       expect(source).not.toMatch(/getSampleAiProvider|aiProvider=|getSampleCatalog/);
     }
+  });
+
+  it("retains the existing demo onboarding around the guided conversation", () => {
+    const layout = readFileSync("apps/web/src/app/demo/layout.tsx", "utf8");
+    expect(layout).toContain("SampleWorkspaceTour");
+    expect(layout).toMatch(/<SampleWorkspaceTour\b[^>]*>[\s\S]*?\{children\}[\s\S]*?<\/SampleWorkspaceTour>/);
   });
 });

@@ -23,7 +23,7 @@ export default async function SampleSettingsPage() {
             </>,
             editor: <p>샘플 문서는 미리보기로 확인할 수 있어요. 실제 문서 편집 설정은 정식 사용에서 관리합니다.</p>,
             controls: <><SettingRow title="사용 안내" description="실제 화면을 따라 폴더·채팅·기록함 사용 방법을 다시 확인합니다.">
-              <ActionLink href="/demo" variant="secondary">선택형 체험으로 돌아가기</ActionLink>
+              <ActionLink href="/demo?guide=1" variant="secondary">사용 방법 다시 보기</ActionLink>
             </SettingRow><QuickSwitchSettings /></>,
           }}
         />

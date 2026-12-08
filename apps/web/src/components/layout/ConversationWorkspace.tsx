@@ -48,6 +48,9 @@ export function ConversationWorkspace({
   onChooseTask,
   replyLabel = "답변 반영 완료 · 다음 안내",
   gentleTransitions = false,
+  composerChoices,
+  followLatestInteraction = false,
+  inputReadOnly = false,
 }: {
   messages: readonly ConversationMessage[];
   draft: string;
@@ -86,6 +89,9 @@ export function ConversationWorkspace({
   onChooseTask?: () => void;
   replyLabel?: string;
   gentleTransitions?: boolean;
+  composerChoices?: ReactNode;
+  followLatestInteraction?: boolean;
+  inputReadOnly?: boolean;
 }) {
   const trigger = useRef<HTMLElement | null>(null);
   const closePanel = () => onPanelChange(false);
@@ -101,6 +107,7 @@ export function ConversationWorkspace({
   const composing = useRef(false);
   const thread = useRef<HTMLDivElement>(null);
   const previousFocus = useRef(focusMessageId);
+  const previousMessageCount = useRef(0);
   const follow = useRef(true);
   const hasInteraction = interaction != null;
   const latestTextLength = messages.at(-1)?.text.length;
@@ -130,17 +137,19 @@ export function ConversationWorkspace({
   }, [focusMessageId, pending, gentleTransitions]);
 
   useEffect(() => {
-    if (hasInteraction || !messages.length) return;
+    if ((hasInteraction && !followLatestInteraction) || !messages.length) return;
     if (focusMessageId) return;
+    const restored = followLatestInteraction && previousMessageCount.current === 0;
+    previousMessageCount.current = messages.length;
 
     if (follow.current && thread.current)
       thread.current.scrollTo({
         top: thread.current.scrollHeight,
-        behavior: pending || matchMedia("(prefers-reduced-motion: reduce)").matches
+        behavior: pending || restored || matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "instant"
           : "smooth",
       });
-  }, [messages.length, latestTextLength, pending, hasInteraction, focusMessageId]);
+  }, [messages.length, latestTextLength, pending, hasInteraction, focusMessageId, followLatestInteraction]);
 
   const send = () => {
     if (composing.current || !canSend || pending || !draft.trim()) return;
@@ -263,6 +272,7 @@ export function ConversationWorkspace({
               }}
             >
               <div className={composer.composer}>
+                {composerChoices}
                 <label htmlFor="message-draft" className="sr-only">
                   {inputLabel}
                 </label>
@@ -271,7 +281,7 @@ export function ConversationWorkspace({
                   value={draft}
                   maxLength={800}
                   rows={focusIndex >= 0 ? 2 : 3}
-                  readOnly={pending}
+                  readOnly={pending || inputReadOnly}
                   placeholder={inputPlaceholder}
                   onChange={(event) => onDraftChange(event.target.value)}
                   onCompositionStart={() => {
