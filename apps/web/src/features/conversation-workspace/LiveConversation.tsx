@@ -35,6 +35,7 @@ import { ConversationPanelNavigation } from "./ConversationPanelNavigation";
 import { replayWorkspaceTour } from "../onboarding/workspace-tour";
 import { useWorkspaceTourRecordView } from "../onboarding/workspace-tour-view";
 import { FolderSetupNotice } from "../local-folders/connection/FolderSetupNotice";
+import { OrganizationReplyChoices, organizationReplyChoices } from "../local-folders/organization/OrganizationReplyChoices";
 
 export function LiveConversation({ organizeAction, groundedAction, readUsage, queryAction, aiProvider = "gemini" }: {
   organizeAction?: LiveOrganizationAction;
@@ -107,8 +108,11 @@ export function LiveConversation({ organizeAction, groundedAction, readUsage, qu
     return messages;
   });
 
+  const activeTaskKind = workflow.choosingTask ? null : workflow.task?.kind ?? workflow.mode;
   return <WorkspaceShell title="채팅" active="chat" folderTree={<SourceFolderTree />}>
     <ConversationWorkspace
+      taskKind={activeTaskKind}
+      composerChoices={activeTaskKind === "organize" && <OrganizationReplyChoices step={workflow.organizationStep} choices={organizationReplyChoices(workflow.organizationStep)} draft={chat.state.draft} disabled={workflow.blocked} onSelect={chat.updateDraft} />}
       messages={workflow.choosingTask ? [] : messages}
       focusMessageId={!workflow.choosingTask && workflow.task?.kind === "organize" ? `${workflow.task.id}:answer` : undefined}
       collapseBeforeMessageId={workflow.task?.kind === "find" ? `${workflow.task.id}:answer` : undefined}
@@ -201,7 +205,6 @@ export function LiveConversation({ organizeAction, groundedAction, readUsage, qu
               aiProvider={aiProvider}
               waitingForSource={workflow.task.waitingForSource}
               onContinue={workflow.resume}
-              onReply={text => { void workflow.submit(undefined, text); }}
             />
         )
         : message.author === "assistant" && !materialMessages.has(message.id)

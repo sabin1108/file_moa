@@ -17,13 +17,13 @@ import { sampleActiveCatalog } from "../sample-state";
 import { organizationPathSchema } from "../../../shared/organization";
 import { SamplePlanReview } from "./SamplePlanReview";
 import styles from "../../local-folders/organization/organization-preparation.module.css";
-import { WorkflowStepper } from "../../../components/ui/WorkflowStepper";
+import { OrganizationProgress } from "../../local-folders/organization/OrganizationProgress";
+import { sampleFolderListing } from "../files/SampleFolderPanel";
 
-export function SampleOrganizationPanel({ catalog, store, provider, onReply, onTransmit, disabled, prepared = false }: {
+export function SampleOrganizationPanel({ catalog, store, provider, onTransmit, disabled, prepared = false }: {
   catalog: SampleCatalog;
   store: SampleWorkspaceStore;
   provider: string | null;
-  onReply: (text: string) => void;
   onTransmit: () => void;
   disabled: boolean;
   prepared?: boolean;
@@ -43,11 +43,12 @@ export function SampleOrganizationPanel({ catalog, store, provider, onReply, onT
   const questioning = state.questions.length > 0 && !state.reviewConfirmed;
   const planning = sample.phase === "review" && !sample.organization?.response.held.length && (!state.result || (!questioning && !state.result.organization.held.length));
   const prompt = organizationConversationPrompt(state, provider ?? "외부 AI");
+  const path = state.scope?.kind === "folder" ? state.scope.path : [];
+  const listing = sampleFolderListing(sampleActiveCatalog(catalog, sample), sample, path);
   const tellPrompt = () => store.dispatch({ type: "conversation", author: "assistant", text: `${organizationConversationPrompt(controller.getSnapshot()).title}\n${organizationConversationPrompt(controller.getSnapshot()).text}` });
 
   return <section data-sample-preparation className={styles.preparation} aria-label="예시 자료 정리">
-    <WorkflowStepper steps={[{ id: "scope", label: "자료 범위" }, { id: "basis", label: "정리 기준" }, { id: "destination", label: "목적지" }, { id: "confirm", label: "자료 확인" }, { id: "review", label: "계획 검토" }, { id: "result", label: "결과" }]}
-      current={sample.phase === "result" ? "result" : planning ? "review" : state.conversationStep === "coverage" ? "scope" : state.conversationStep ?? "confirm"} label="자료 정리 진행 단계" />
+    <OrganizationProgress state={state} completed={sample.phase === "result"} reviewing={planning} />
     <p className={styles.note}>예시 자료와 복구 기능이 준비되어 있어요. 이 체험에서는 샘플만 바뀌며 개인 폴더를 연결하지 않습니다.</p>
     {!planning && !state.snapshot && <form className={styles.basis} onSubmit={event => {
       event.preventDefault();
@@ -66,9 +67,8 @@ export function SampleOrganizationPanel({ catalog, store, provider, onReply, onT
       controller.backConversation(); tellPrompt();
     }}>이전 질문</button>}
     {!planning && <OrganizationConversationView state={state} folderName="예시 자료"
-      replySuggestions={prepared && state.conversationStep === "basis" ? ["담당 업무와 읽기 우선순위로 나눠줘"] : undefined}
-      files={{ available: true, phase: "idle", result: null, requestedPath: [], stale: false, issue: null, selectedNames: [], query: "", searchOpen: false, selectionOpen: false }}
-      onReply={onReply} onChooseFolder={() => void controller.browse(state.conversationStep === "destination" ? "destination" : "scope")} />}
+      files={{ available: true, phase: "ready", result: listing, requestedPath: path, stale: false, issue: null, selectedNames: [], query: "", searchOpen: false, selectionOpen: false }}
+      onChooseFolder={() => void controller.browse(state.conversationStep === "destination" ? "destination" : "scope")} />}
     {questioning && <>
       <OrganizationQuestionsView controller={controller} state={state} assignment={assignment} onAssignment={setAssignment} />
       <button type="button" className={actionClasses("primary")} disabled={busy || hasUnansweredReview(state.questions, state.answers)} onClick={() => {

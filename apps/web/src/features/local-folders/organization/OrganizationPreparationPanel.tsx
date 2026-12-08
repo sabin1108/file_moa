@@ -17,15 +17,14 @@ import type { AiProvider } from "../../../shared/ai-provider";
 import { hasUnansweredReview } from "../../../shared/live-organization-review";
 import { OrganizationConversationView } from "./OrganizationConversationView";
 import { FolderSetupNotice } from "../connection/FolderSetupNotice";
+import { OrganizationProgress } from "./OrganizationProgress";
 
 export function OrganizationPreparationPanel({
   organizeAction,
   aiProvider = "gemini",
-  onReply,
 }: {
   organizeAction?: LiveOrganizationAction;
   aiProvider?: AiProvider | null;
-  onReply?: (text: string) => void;
 }) {
   const [assignment, setAssignment] = useState("same");
   const heading = useRef<HTMLHeadingElement>(null);
@@ -97,6 +96,7 @@ export function OrganizationPreparationPanel({
 
   return (
     <div className={styles.preparation} data-local-preparation>
+      <OrganizationProgress state={state} reviewing={planning} />
       <FolderSetupNotice />
       <header>
         <h2 ref={heading} tabIndex={-1} className="sr-only">{questioning ? "확인이 필요한 자료 지정" : planning ? "변경 계획 확인" : "정리 내용 확인"}</h2>
@@ -130,7 +130,7 @@ export function OrganizationPreparationPanel({
         <OrganizationExecutionPanel preparation={state} />
         <details><summary>제안 근거·모델 정보</summary><OrganizationResultView state={state} /></details>
       </> : <>
-        <OrganizationConversationView state={state} files={files} folderName={folderName} onReply={onReply} onChooseFolder={() => void controller.browse(state.conversationStep === "destination" ? "destination" : "scope")} />
+        <OrganizationConversationView state={state} files={files} folderName={folderName} onChooseFolder={() => void controller.browse(state.conversationStep === "destination" ? "destination" : "scope")} />
         {state.snapshot && !state.conversationStep && !questioning && <OrganizationSnapshotView folderName={folderName} controller={controller} state={state} organizeAction={organizeAction} aiProvider={aiProvider} />}
         {questioning &&
         <details key={questioning ? "questions" : state.snapshot ? "snapshot" : "conditions"} className={styles.manualReview}>

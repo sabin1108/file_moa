@@ -9,13 +9,11 @@ import type { SourceListingState } from "../browsing/file-list/source-listing-co
 import styles from "./organization-preparation.module.css";
 
 /** 현재 결정과 실제 선택 구조만 보여 준다. 답변은 동일 채팅 입력 경로로 보낸다. */
-export function OrganizationConversationView({ state, files, folderName, onReply, onChooseFolder, replySuggestions }: {
+export function OrganizationConversationView({ state, files, folderName, onChooseFolder }: {
   state: OrganizationPreparationState;
   files: SourceListingState;
   folderName: string;
-  onReply?: (text: string) => void;
   onChooseFolder?: () => void;
-  replySuggestions?: readonly string[];
 }) {
   const [all, setAll] = useState(false);
   const scope = state.scope;
@@ -34,11 +32,6 @@ export function OrganizationConversationView({ state, files, folderName, onReply
   const tree = buildComparisonTrees(visible.map(entry => ({ from: entry.path, to: entry.path, kind: entry.kind })), null).before;
   const questioning = state.questions.length > 0 && !state.reviewConfirmed;
   const questions = [...new Set(state.questions.map(question => question.documentId))];
-  const suggestions = replySuggestions ?? (state.conversationStep === "scope" ? ["전체", "현재 폴더만"]
-    : state.conversationStep === "coverage" ? ["하위 폴더까지 포함해줘", "이 폴더 파일만"]
-    : state.conversationStep === "basis" ? ["주제별로", "본문 언어별로"]
-      : state.conversationStep === "destination" ? ["나중에 정할게"]
-        : state.conversationStep === "confirm" ? ["자료 확인 실행"] : []);
 
   const pending = ["reading", "checking", "sending"].includes(state.phase);
   return <section data-organization-conversation aria-label="현재 정리 조건" className={styles.conversationReview}>
@@ -64,9 +57,8 @@ export function OrganizationConversationView({ state, files, folderName, onReply
       <div className={styles.miniStructure} tabIndex={0}><PathTree rootName={folderName} nodes={tree} label="정리할 자료 구조" /></div>
       {paths.length > 8 && <button type="button" className={actionClasses("ghost")} onClick={() => setAll(!all)}>{all ? "작게 보기" : `전체 ${paths.length}개 보기`}</button>}
     </>}
-    {onReply && suggestions.length > 0 && <div className={styles.actions} aria-label="채팅으로 답하기">
+    {onChooseFolder && <div className={styles.actions}>
       {(state.conversationStep === "scope" || state.conversationStep === "destination") && <button type="button" disabled={pending} className={actionClasses("primary")} onClick={onChooseFolder}>폴더 선택</button>}
-      {suggestions.map(text => <button key={text} type="button" disabled={pending} className={actionClasses(state.conversationStep === "confirm" ? "primary" : "secondary")} onClick={() => onReply(text)}>{text}</button>)}
     </div>}
   </section>;
 }

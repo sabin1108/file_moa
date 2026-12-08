@@ -50,6 +50,7 @@ export function ConversationWorkspace({
   composerChoices,
   followLatestInteraction = false,
   inputReadOnly = false,
+  taskKind,
 }: {
   messages: readonly ConversationMessage[];
   draft: string;
@@ -90,6 +91,7 @@ export function ConversationWorkspace({
   composerChoices?: ReactNode;
   followLatestInteraction?: boolean;
   inputReadOnly?: boolean;
+  taskKind?: "chat" | "find" | "grounded" | "organize" | null;
 }) {
   const trigger = useRef<HTMLElement | null>(null);
   const closePanel = () => onPanelChange(false);
@@ -172,6 +174,7 @@ export function ConversationWorkspace({
       data-conversation-workspace
       data-panel-open={panelOpen}
       data-focused-task={focusIndex >= 0}
+      data-task-kind={taskKind ?? undefined}
     >
       <section className={styles.conversation} aria-label="대화 작업 공간">
         <div className={styles.toolbar}>
@@ -249,7 +252,7 @@ export function ConversationWorkspace({
           </div>
         </div>
         {scope != null && <div className={`${composer.scope} ${composer.contextRegion}`} data-tour="context">
-          {focusIndex >= 0 ? <details className={styles.taskSettings}><summary>자료·대화 설정</summary>{scope}</details> : scope}
+          {focusIndex >= 0 || taskKind === "organize" ? <details className={styles.taskSettings}><summary>자료·대화 설정</summary>{scope}</details> : scope}
         </div>}
         {showComposer
           && (
@@ -270,7 +273,7 @@ export function ConversationWorkspace({
                   id="message-draft"
                   value={draft}
                   maxLength={800}
-                  rows={focusIndex >= 0 ? 2 : 3}
+                  rows={focusIndex >= 0 || taskKind === "organize" ? 2 : 3}
                   readOnly={pending || inputReadOnly}
                   placeholder={inputPlaceholder}
                   onChange={(event) => onDraftChange(event.target.value)}
@@ -291,7 +294,7 @@ export function ConversationWorkspace({
                 />
                 <div className={composer.composerTools}>
                   <span className={composer.sourceHint}>
-                    Enter {submitLabel} · Shift+Enter 줄바꿈
+                    {inputReadOnly ? "예시 선택 후 보내기" : `Enter ${submitLabel} · Shift+Enter 줄바꿈`}
                   </span>
                   {pending
                     ? (

@@ -15,9 +15,9 @@ await page.evaluate(() => {
 for (const text of ["전체", "담당 업무와 읽기 우선순위로 나눠줘", "자료 확인 실행"]) {
   await page.waitForFunction(value => [...document.querySelectorAll('form[data-tour="composer"] button')].some(b => b.textContent === value), text);
   const before = await page.evaluate(() => document.querySelectorAll('[data-message-author]').length);
-  await page.focus('loc=css:form[data-tour="composer"] [aria-label="예시 답변 선택"] button'); await page.keyboard.press("Enter");
+  await page.focus('loc=css:form[data-tour="composer"] [aria-label="예시 답변 선택"] button >> nth=0'); await page.keyboard.press("Enter");
   assert.equal(await page.evaluate(() => document.querySelectorAll('[data-message-author]').length), before);
-  await page.focus('loc=role:button[name="답변 반영"]'); await page.keyboard.press("Enter");
+  await page.focus('loc=role:button[name="보내기"]'); await page.keyboard.press("Enter");
 }
 await page.waitForSelector('loc=role:button[name*="자료 선택 ·"]'); await page.click('loc=role:button[name*="자료 선택 ·"]');
 assert.equal(await page.evaluate(() => document.querySelectorAll('[data-selection-workspace] input[type="checkbox"]').length), 16);

@@ -1,4 +1,6 @@
 ﻿.workspace {
+  --conversation-width: 800px;
+  --conversation-gutter: 24px;
   display: flex;
   position: relative;
   min-height: 0;
@@ -29,9 +31,9 @@
   overscroll-behavior: contain;
 }
 .threadInner {
-  max-width: 780px;
+  max-width: var(--conversation-width);
   margin-inline: auto;
-  padding: 32px;
+  padding: 24px var(--conversation-gutter);
 }
 .threadInner > article > p,
 .threadInner > p {
@@ -113,7 +115,7 @@
 }
 @media (max-width: 1100px) {
   .threadInner {
-    padding: 24px;
+    padding-inline: var(--conversation-gutter);
   }
   .toolbar {
     padding-inline: 16px;
@@ -134,7 +136,7 @@
     padding: 16px;
   }
   .threadInner {
-    padding: 24px 18px;
+    padding: 20px var(--conversation-gutter);
   }
 }
 .interaction {
@@ -143,11 +145,11 @@
   font-size: 16px;
   line-height: 1.8;
 }
-.threadInner:has(.interaction),
-.threadInner:has([data-document-find]),
-.threadInner:has([data-local-preparation]) {
-  max-width: 1104px;
-}
+.workspace[data-task-kind="organize"],
+.workspace[data-task-kind="find"] { --conversation-width: 1104px; }
+.workspace[data-task-kind="organize"] [data-tour="context"] { margin-bottom: 0; }
+.workspace[data-task-kind="organize"] .threadInner { padding-top: 20px; }
+@media (max-width: 500px) { .workspace { --conversation-gutter: 14px; } }
 .threadInner > article > p {
   max-width: 720px;
 }

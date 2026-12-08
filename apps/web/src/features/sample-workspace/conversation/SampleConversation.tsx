@@ -30,6 +30,7 @@ import { SAMPLE_ANSWER_LIMITS, type SampleAnswerAction } from "../../../shared/s
 import { SampleOrganizationPanel } from "../organization/SampleOrganizationPanel";
 import { SampleMaterialPicker } from "./SampleMaterialPicker";
 import { organizationConversationPrompt } from "../../local-folders/organization/organization-conversation";
+import { OrganizationReplyChoices, organizationReplyChoices } from "../../local-folders/organization/OrganizationReplyChoices";
 
 export function SampleConversation({ catalog, store, organizeAction, answerAction, aiProvider = "gemini", prepared = false }: {
   catalog: SampleCatalog;
@@ -226,6 +227,7 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
       }
     >
       <ConversationWorkspace
+        taskKind={state.mode}
         messages={[...state.messages.map(message => message.model ? { ...message, status: prepared ? "준비된 사례 · AI 호출 없음" : `${message.model} · AI 응답` } : message),
           ...(aiPending && mode !== "organize" ? [{ id: "sample-pending-question", author: "user" as const, text: state.draft }] : []),
           ...(aiPending || replying ? [{ id: `sample-pending-${streamId ?? "reply"}`, author: "assistant" as const, text: streamText || "", status: streamText ? "생성 중 · 아직 검증 전입니다" : "" }] : [])]}
@@ -233,13 +235,10 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
         focusMessageId={prepared ? undefined : aiPending || replying ? `sample-pending-${streamId ?? "reply"}` : latestAssistantId}
         followLatestInteraction={prepared}
         inputReadOnly={prepared}
-        composerChoices={prepared && <div className={styles.actions} aria-label="예시 답변 선택">
-          {(mode === "organize" ? requestEdit !== null ? ["프로젝트 문서를 담당 업무와 읽기 우선순위로 정리해줘"] : preparation.conversationStep === "scope" ? ["전체"] : preparation.conversationStep === "coverage" ? ["하위 폴더까지 포함해줘", "이 폴더 파일만"]
-            : preparation.conversationStep === "basis" ? ["담당 업무와 읽기 우선순위로 나눠줘"] : preparation.conversationStep === "destination" ? ["나중에 정할게"]
-              : preparation.conversationStep === "confirm" ? ["자료 확인 실행"] : []
-            : mode === "find" ? ["인증", "복구"] : mode === "grounded" ? ["선택한 자료 내용을 보여줘"] : ["모아로 어떤 작업을 할 수 있나요?"]
-          ).map(text => <button key={text} type="button" className={actionClasses("secondary")} disabled={disabled} onClick={() => fill(text)}>{text}</button>)}
-        </div>}
+        composerChoices={(mode === "organize" || prepared) && <OrganizationReplyChoices step={mode === "organize" ? preparation.conversationStep : undefined}
+          choices={mode === "organize" ? requestEdit !== null ? ["프로젝트 문서를 담당 업무와 읽기 우선순위로 정리해줘"] : organizationReplyChoices(preparation.conversationStep, prepared)
+            : mode === "find" ? ["인증", "복구"] : mode === "grounded" ? ["선택한 자료 내용을 보여줘"] : ["모아로 어떤 작업을 할 수 있나요?"]}
+          draft={mode === "organize" ? requestEdit ?? preparation.replyDraft : state.draft} disabled={disabled} onSelect={fill} />}
         replyLabel={mode === "organize" ? "현재 안내 · 채팅으로 답해 주세요" : "답변 완료"}
         onChooseTask={() => {
           if (state.phase === "review") store.dispatch({ type: "back" });
@@ -247,7 +246,7 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
         }}
         interaction={state.mode === null && state.messages.length > 0 ? <ConversationTaskIntro mode={null} disabled={disabled} onChoose={chooseTask} /> : undefined}
         messageActions={message => mode === "organize" && state.mode !== null && message.id === latestAssistantId ? <SampleOrganizationPanel
-          catalog={catalog} store={store} provider={aiProvider ? providerLabel : null} prepared={prepared} disabled={disabled} onReply={text => prepared ? fill(text) : void replyOrganization(text)} onTransmit={() => void transmitOrganization()} />
+          catalog={catalog} store={store} provider={aiProvider ? providerLabel : null} prepared={prepared} disabled={disabled} onTransmit={() => void transmitOrganization()} />
           : mode === "grounded" && message.id === latestAssistantId ? <section aria-label="질문 자료와 전송 확인">
             <p className={options.sourceSelection}><span>질문 자료 {selectedIds.length}개</span><button type="button" data-action="select-question-sources" className={actionClasses("secondary")} disabled={disabled}
               onClick={() => setSelectingMaterials(true)}>질문할 자료 선택</button></p>
@@ -261,7 +260,7 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
         pending={aiPending || replying}
         pendingLabel={aiPending ? streamText ? "답변 생성 중…" : "답변 생성 중 · 자료와 요청을 확인하고 있어요…" : "답변을 반영하고 다음 안내를 준비하고 있어요…"}
         inputLabel="AI에게 질문하기"
-        inputPlaceholder={mode === "organize" ? requestEdit !== null ? "최초 정리 요청을 수정하세요" : organizationConversationPrompt(preparation).example : conversationInputPlaceholder(state.mode)}
+        inputPlaceholder={prepared ? "위의 답변 예시를 선택해 주세요" : mode === "organize" ? requestEdit !== null ? "최초 정리 요청을 수정하세요" : organizationConversationPrompt(preparation).example : conversationInputPlaceholder(state.mode)}
         onCancel={() => { transferVersion.current++; store.cancelAi(); store.organization.cancelSend(); }}
         panelOpen={panelOpen || !!tourRecordKind}
         panelModal={!tourRecordKind}
@@ -279,7 +278,7 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
         planReady={false}
         canSend={!disabled && !!(mode === "organize" ? requestEdit ?? preparation.replyDraft : state.draft).trim() && (mode === "organize" || (state.phase !== "review" && (mode === "find" || (!!aiProvider && consented)) && (mode !== "grounded" || selectedIds.length > 0 && !questionScopeIssue)))}
         onSend={send}
-        submitLabel={mode === "organize" ? requestEdit !== null ? "요청 수정 반영" : "답변 반영" : "보내기"}
+        submitLabel={requestEdit !== null ? "요청 수정 반영" : "보내기"}
         intro={<>
           <ConversationTaskIntro mode={state.mode} disabled={disabled || state.phase === "review"} onChoose={chooseTask} />
           <p role="note" className={options.taskDescription}>개인정보나 비밀번호는 입력하지 마세요. 대화는 이 탭에 임시 보관됩니다.</p>
