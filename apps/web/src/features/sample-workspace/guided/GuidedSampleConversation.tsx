@@ -21,6 +21,7 @@ import { replayWorkspaceTour } from "../../onboarding/workspace-tour";
 import { useWorkspaceTourRecordView } from "../../onboarding/workspace-tour-view";
 import { SampleLibraryPanel } from "../conversation/SampleLibraryPanel";
 import { ConversationTaskControls } from "../../conversation-workspace/material-work/ConversationTaskControls";
+import { SampleMaterialPicker } from "../conversation/SampleMaterialPicker";
 
 export function GuidedSampleConversation({ catalog, store }: { catalog: SampleCatalog; store: SampleWorkspaceStore }) {
   const { state, ready, expired, notice } = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
@@ -89,6 +90,8 @@ export function GuidedSampleConversation({ catalog, store }: { catalog: SampleCa
       notice={<>{notice && <StatusNotice state="attention" title="체험 안내" detail={notice} />}
         {expired && <StatusNotice state="attention" title="체험 시간이 끝났어요" action={<a href="/demo/start?intro=done">새 체험 시작</a>} />}</>}
       interaction={<WorkflowTransition resize={false} enabled={ready} step={state.messages.at(-1)?.id ?? "intro"} className={styles.interaction}>
+        {state.mode === "organize" && state.phase === "select" && state.guideStep <= 1 && <SampleMaterialPicker
+          catalog={catalog} store={store} purpose="organize" inline onClose={() => choose("scope-selected")} />}
         {state.phase === "review" && state.mode === "organize" ? <>
           {unresolved.length > 0 && <div className={styles.confirm}>
             <p>전체 구조를 다루는 문서는 한 기능으로 묶기 어려웠어요. 기술 경계 문서는 ‘개발구조·공통규칙’ 담당으로 확인해 주세요.</p>

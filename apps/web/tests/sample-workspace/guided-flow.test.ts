@@ -45,6 +45,18 @@ describe("selection-only recorded case", () => {
     } finally { vi.unstubAllGlobals(); }
   });
 
+  it("keeps the exact documents chosen in the material list", () => {
+    let state = choose(initial(), "organize");
+    expect(() => choose(state, "scope-selected")).toThrow("invalid-guided-choice");
+    const ids = GUIDED_CATALOG.documents.slice(0, 2).map(d => d.id);
+    state = transitionSampleState(GUIDED_CATALOG, state, { type: "select", ids });
+    state = choose(state, "scope-selected");
+    expect(state.selected).toEqual(ids);
+    state = choose(choose(state, "basis-role"), "view-plan");
+    expect(state.selected).toEqual(ids);
+    expect(state.phase).toBe("review");
+  });
+
   it("uses current document content for prepared source questions", () => {
     let state = choose(initial(), "grounded");
     const choice = guidedChoices(GUIDED_CATALOG, state)[0];

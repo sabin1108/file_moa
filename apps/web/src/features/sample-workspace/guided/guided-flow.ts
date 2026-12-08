@@ -19,6 +19,7 @@ export function guidedChoices(catalog: SampleCatalog, state: SampleState): Guide
       const coreIds = new Set(catalog.documents.slice(0, 8).map(d => d.id));
       const core = documents.filter(d => coreIds.has(d.id));
       return [...(documents.length ? [{ id: "scope-all", label: `대표 문서 ${documents.length}개로 체험` }] : []),
+        ...(state.selected.length ? [{ id: "scope-selected", label: `선택한 자료 ${state.selected.length}개로 정리` }] : []),
         ...(core.length ? [{ id: "scope-core", label: `먼저 읽을 핵심 ${core.length}개로 체험` }] : [])];
     }
     if (state.guideStep === 2) return [{ id: "basis-role", label: "담당 업무와 읽기 우선순위로 분류" }];
@@ -45,10 +46,10 @@ export function guidedNextActions(catalog: SampleCatalog, state: SampleState, id
           : "궁금한 내용을 골라 주세요. 이 대화는 미리 준비된 서비스 안내입니다.";
     return [user, { type: "mode", mode }, step(1), reply(prompt)];
   }
-  if (id === "scope-all" || id === "scope-core") {
+  if (id === "scope-all" || id === "scope-core" || id === "scope-selected") {
     const documents = sampleActiveCatalog(catalog, state).documents.filter(d => GUIDED_TARGETS[d.id]);
     const coreIds = new Set(catalog.documents.slice(0, 8).map(d => d.id));
-    const ids = (id === "scope-core" ? documents.filter(d => coreIds.has(d.id)) : documents).map(d => d.id);
+    const ids = (id === "scope-core" ? documents.filter(d => coreIds.has(d.id)) : id === "scope-selected" ? documents.filter(d => state.selected.includes(d.id)) : documents).map(d => d.id);
     return [user, { type: "select", ids }, step(2), reply(`${ids.length}개 문서를 함께 살펴볼게요. 지금 읽을 문서와 나중에 참고할 기록을 구분하면서, 담당 업무에 맞춰 묶어볼까요?`)];
   }
   if (id === "basis-role") return [user, step(3), reply("좋아요. 담당 업무별로 묶은 뒤 세부 주제와 읽기 순서를 나눌게요. 먼저 준비된 분류 계획을 보고, 애매한 문서는 함께 확인해 봐요.")];
