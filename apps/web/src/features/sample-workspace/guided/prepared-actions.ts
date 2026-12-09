@@ -4,6 +4,7 @@ import { GUIDED_CATALOG, GUIDED_TARGETS } from "./guided-case";
 
 const usage = { inputTokens: 0, outputTokens: 0, totalTokens: 0 };
 const model = "준비된 사례 · AI 호출 없음";
+export const preparedQuestionDefaults = (catalog: typeof GUIDED_CATALOG) => catalog.documents.slice(0, 3).map(document => document.id);
 
 /** 화면·검토·실행은 기존 경로를 사용하고 공급자 호출만 준비된 사례로 대체한다. */
 export const preparedOrganization: SampleOrganizationAction = async input => ({

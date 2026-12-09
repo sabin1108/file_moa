@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { preparedAnswer, preparedOrganization } from "../../src/features/sample-workspace/guided/prepared-actions";
+import { preparedAnswer, preparedOrganization, preparedQuestionDefaults } from "../../src/features/sample-workspace/guided/prepared-actions";
 import { GUIDED_CATALOG } from "../../src/features/sample-workspace/guided/guided-case";
 import { SampleWorkspaceStore } from "../../src/features/sample-workspace/sample-workspace-store";
-import { restoreSampleState, sampleChangePlan } from "../../src/features/sample-workspace/sample-state";
+import { restoreSampleState, sampleChangePlan, sampleQuestionSelection } from "../../src/features/sample-workspace/sample-state";
 
 const context = { reference: null, destination: ["정리한 자료"], answers: [] };
 const subscriptions: (() => void)[] = [];
@@ -25,6 +25,18 @@ afterEach(() => {
 });
 
 describe("prepared replies through the original sample store", () => {
+  it("answers a first source question with visible catalog defaults, while respecting a cleared selection", async () => {
+    const store = openStore();
+    const ids = preparedQuestionDefaults(GUIDED_CATALOG);
+    expect(ids).toEqual(GUIDED_CATALOG.documents.slice(0, 3).map(document => document.id));
+    store.dispatch({ type: "select-question", ids });
+    store.dispatch({ type: "draft", value: "선택한 자료 내용을 보여줘" });
+    await store.requestAnswer(preparedAnswer, "grounded");
+    expect(store.getSnapshot().state.citations).toEqual(ids);
+    expect(store.getSnapshot().notice).toBeNull();
+    store.dispatch({ type: "select-question", ids: [] });
+    expect(sampleQuestionSelection(GUIDED_CATALOG, store.getSnapshot().state)).toEqual([]);
+  });
   it("accepts the fixed plan through the existing validator and supports review, apply, reload and undo", async () => {
     const store = openStore();
     const before = { ...store.getSnapshot().state.locations };

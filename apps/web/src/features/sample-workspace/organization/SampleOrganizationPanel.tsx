@@ -46,9 +46,16 @@ export function SampleOrganizationPanel({ catalog, store, provider, onTransmit, 
   const path = state.scope?.kind === "folder" ? state.scope.path : [];
   const listing = sampleFolderListing(sampleActiveCatalog(catalog, sample), sample, path);
   const tellPrompt = () => store.dispatch({ type: "conversation", author: "assistant", text: `${organizationConversationPrompt(controller.getSnapshot()).title}\n${organizationConversationPrompt(controller.getSnapshot()).text}` });
+  const undo = () => { store.dispatch({ type: "undo" }); controller.reset(); };
+
+  if (sample.phase === "result") return <section data-sample-preparation className={styles.preparation} aria-label="예시 자료 정리 결과">
+    <OrganizationProgress state={state} completed />
+    <StatusNotice state="success" title={`${sample.lastApplied?.documentIds.length ?? 0}개 예시 자료 정리 완료`} detail="검토한 변경만 샘플에 적용했어요. 아래에서 되돌릴 수 있습니다." />
+    {sample.lastApplied && <button type="button" className={actionClasses("secondary")} disabled={busy} onClick={undo}>이번 정리 되돌리기</button>}
+  </section>;
 
   return <section data-sample-preparation className={styles.preparation} aria-label="예시 자료 정리">
-    <OrganizationProgress state={state} completed={sample.phase === "result"} reviewing={planning} />
+    <OrganizationProgress state={state} reviewing={planning} />
     <p className={styles.note}>예시 자료와 복구 기능이 준비되어 있어요. 이 체험에서는 샘플만 바뀌며 개인 폴더를 연결하지 않습니다.</p>
     {!planning && !state.snapshot && <form className={styles.basis} onSubmit={event => {
       event.preventDefault();
@@ -75,7 +82,7 @@ export function SampleOrganizationPanel({ catalog, store, provider, onTransmit, 
         controller.confirmReview(); tellPrompt();
       }}>답변 확인 완료</button>
     </>}
-    {state.snapshot && !state.conversationStep && !questioning && !planning && sample.phase !== "result" && <section aria-label="전송 전 예시 자료 확인" className={styles.snapshot}>
+    {state.snapshot && !state.conversationStep && !questioning && !planning && <section aria-label="전송 전 예시 자료 확인" className={styles.snapshot}>
       <button type="button" className={actionClasses("secondary")} disabled={busy} onClick={() => setSelecting(true)}>자료 선택 · {state.selectedIds.length} / {state.snapshot.documents.length}개 · 발췌 확인</button>
       <p>{prepared ? "준비된 분류 사례로 계획을 확인합니다. 외부 전송과 AI 호출은 없습니다." : `${provider ?? "외부 AI"}에 선택한 예시 자료의 이름·경로·발췌와 정리 조건을 보냅니다.`} 발췌 {characters.toLocaleString()}자.</p>
       {selectionIssue && <p role="alert">최대 {SAMPLE_ORGANIZATION_LIMITS.documents}개·{SAMPLE_ORGANIZATION_LIMITS.excerptCharacters.toLocaleString()}자까지 선택해 주세요.</p>}
@@ -87,10 +94,7 @@ export function SampleOrganizationPanel({ catalog, store, provider, onTransmit, 
       store.dispatch(action);
       if (action.type === "back") { controller.backConversation(); tellPrompt(); }
     }} />}
-    {sample.phase === "result" && <StatusNotice state="success" title={`${sample.lastApplied?.documentIds.length ?? 0}개 예시 자료 정리 완료`} detail="검토한 변경만 샘플에 적용했어요. 아래에서 되돌릴 수 있습니다." />}
-    {sample.lastApplied && sample.phase !== "review" && <button type="button" className={actionClasses("secondary")} disabled={busy} onClick={() => {
-      store.dispatch({ type: "undo" }); controller.reset();
-    }}>이번 정리 되돌리기</button>}
+    {sample.lastApplied && sample.phase !== "review" && <button type="button" className={actionClasses("secondary")} disabled={busy} onClick={undo}>이번 정리 되돌리기</button>}
     {selecting && state.snapshot && <SelectionWorkspaceDialog title="정리 자료 선택과 발췌 확인" onClose={() => setSelecting(false)}>
       <p>선택 {state.selectedIds.length} / {state.snapshot.documents.length}개 · 추천 밖의 자료도 직접 선택할 수 있어요.</p>
       <OrganizationDocumentsView documents={state.snapshot.documents} selectedIds={state.selectedIds} candidateIds={state.candidateIds} pending={busy} onToggle={controller.toggleDocument} showVersionDetails={false} />

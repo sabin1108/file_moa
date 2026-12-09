@@ -24,9 +24,7 @@ export function FileChangeComparison({
   scrollMode?: "contained" | "page";
 }) {
   const [view, setView] = useState<"before" | "after">("after");
-  const [all, setAll] = useState(false);
-  const visible = all ? changes : changes.slice(0, 8);
-  const trees = buildComparisonTrees(visible, operation);
+  const trees = buildComparisonTrees(changes, operation);
 
   return (
     <section
@@ -37,7 +35,6 @@ export function FileChangeComparison({
     >
       <p className={styles.caption}>
         선택 항목 {changes.length}개 · 제안·검토 시점의 구조
-        {visible.length < changes.length && ` · ${visible.length}개 미리보기`}
       </p>
       <div className={styles.tabs} role="group" aria-label="비교할 폴더 모습">
         <button
@@ -77,12 +74,6 @@ export function FileChangeComparison({
           />
         </section>
       </div>
-      {changes.length > 8
-        && (
-          <button className={actionClasses("ghost")} onClick={() => setAll(!all)}>
-            {all ? "미리보기로 접기" : `전체 ${changes.length}개 구조 보기`}
-          </button>
-        )}
       {changes.length === 0 && <p>비교할 항목이 없습니다.</p>}
     </section>
   );

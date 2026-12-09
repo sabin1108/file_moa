@@ -31,6 +31,7 @@ import { SampleOrganizationPanel } from "../organization/SampleOrganizationPanel
 import { SampleMaterialPicker } from "./SampleMaterialPicker";
 import { organizationConversationPrompt } from "../../local-folders/organization/organization-conversation";
 import { OrganizationReplyChoices, organizationReplyChoices } from "../../local-folders/organization/OrganizationReplyChoices";
+import { preparedQuestionDefaults } from "../guided/prepared-actions";
 
 export function SampleConversation({ catalog, store, organizeAction, answerAction, aiProvider = "gemini", prepared = false }: {
   catalog: SampleCatalog;
@@ -109,6 +110,12 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
     }
   }, [ready, expired, state.mode, state.messages, store]);
 
+  useEffect(() => {
+    if (prepared && ready && !expired && state.mode === "grounded" && state.questionSelected === null && !selectedIds.length) {
+      store.dispatch({ type: "select-question", ids: preparedQuestionDefaults(activeCatalog) });
+    }
+  }, [prepared, ready, expired, state.mode, state.questionSelected, selectedIds.length, activeCatalog, store]);
+
   const fill = (value: string) => {
     if (mode === "organize") {
       if (requestEdit !== null) setRequestEdit(value);
@@ -139,6 +146,10 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
   const chooseTask = (kind: ConversationKind) => {
     transferVersion.current++;
     if (store.getSnapshot().state.phase === "review") store.dispatch({ type: "back" });
+    const current = store.getSnapshot().state;
+    if (prepared && kind === "grounded" && current.questionSelected === null && !sampleQuestionSelection(catalog, current).length) {
+      store.dispatch({ type: "select-question", ids: preparedQuestionDefaults(sampleActiveCatalog(catalog, current)) });
+    }
     store.dispatch({ type: "mode", mode: kind });
     setRequestEdit(null);
     setConsent(null);
@@ -235,10 +246,20 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
         focusMessageId={prepared ? undefined : aiPending || replying ? `sample-pending-${streamId ?? "reply"}` : latestAssistantId}
         followLatestInteraction={prepared}
         inputReadOnly={prepared}
-        composerChoices={(mode === "organize" || prepared) && <OrganizationReplyChoices step={mode === "organize" ? preparation.conversationStep : undefined}
+        composerChoices={<>
+          {prepared && mode === "grounded" && <div className={options.sourceSelection}>
+            <span>질문 자료 {selectedIds.length}개{questionDocuments.length > 0 && ` · ${questionDocuments.slice(0, 3).map(document => document.name).join(", ")}`}{questionDocuments.length > 3 && ` 외 ${questionDocuments.length - 3}개`}</span>
+            <button type="button" className={actionClasses("secondary")} disabled={disabled} onClick={() => setSelectingMaterials(true)}>질문할 자료 선택</button>
+            {!selectedIds.length && <>
+              <button type="button" className={actionClasses("secondary")} disabled={disabled} onClick={() => store.dispatch({ type: "select-question", ids: preparedQuestionDefaults(activeCatalog) })}>예시 자료 3개로 시작</button>
+              <p role="status">질문할 자료를 선택하면 준비된 답변을 받을 수 있어요.</p>
+            </>}
+          </div>}
+          {(mode === "organize" || prepared) && <OrganizationReplyChoices step={mode === "organize" ? preparation.conversationStep : undefined}
           choices={mode === "organize" ? requestEdit !== null ? ["프로젝트 문서를 담당 업무와 읽기 우선순위로 정리해줘"] : organizationReplyChoices(preparation.conversationStep, prepared)
             : mode === "find" ? ["인증", "복구"] : mode === "grounded" ? ["선택한 자료 내용을 보여줘"] : ["모아로 어떤 작업을 할 수 있나요?"]}
           draft={mode === "organize" ? requestEdit ?? preparation.replyDraft : state.draft} disabled={disabled} onSelect={fill} />}
+        </>}
         replyLabel={mode === "organize" ? "현재 안내 · 채팅으로 답해 주세요" : "답변 완료"}
         onChooseTask={() => {
           if (state.phase === "review") store.dispatch({ type: "back" });
@@ -248,8 +269,8 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
         messageActions={message => mode === "organize" && state.mode !== null && message.id === latestAssistantId ? <SampleOrganizationPanel
           catalog={catalog} store={store} provider={aiProvider ? providerLabel : null} prepared={prepared} disabled={disabled} onTransmit={() => void transmitOrganization()} />
           : mode === "grounded" && message.id === latestAssistantId ? <section aria-label="질문 자료와 전송 확인">
-            <p className={options.sourceSelection}><span>질문 자료 {selectedIds.length}개</span><button type="button" data-action="select-question-sources" className={actionClasses("secondary")} disabled={disabled}
-              onClick={() => setSelectingMaterials(true)}>질문할 자료 선택</button></p>
+            {!prepared && <p className={options.sourceSelection}><span>질문 자료 {selectedIds.length}개</span><button type="button" data-action="select-question-sources" className={actionClasses("secondary")} disabled={disabled}
+              onClick={() => setSelectingMaterials(true)}>질문할 자료 선택</button></p>}
             {questionScopeIssue && <p role="alert">{questionScopeIssue}</p>}
             {!prepared && <div className={options.transmissionConsent} data-consent-required={needsConsent}><label><input type="checkbox" data-demo-ai-consent checked={consented} disabled={consentDisabled}
               onChange={event => setConsent(event.target.checked ? consentKey : null)} /><span>이 질문·최근 대화·선택한 발췌를 {providerLabel}로 보내는 데 동의해요.</span></label></div>}
