@@ -6,6 +6,13 @@ import { OrganizationPreparationController } from "../../src/features/local-fold
 import { ConversationWorkspace } from "../../src/components/layout/ConversationWorkspace";
 
 describe("shared organization reply surface", () => {
+  it("shows an explicit action label while preserving the search keyword", () => {
+    const html = renderToStaticMarkup(<OrganizationReplyChoices choices={["인증", "복구"]} choiceLabels={{ 인증: "인증 관련 자료 찾기", 복구: "복구 관련 자료 찾기" }} draft="인증" disabled={false} onSelect={() => {}} />);
+    expect(html).toContain("아래 버튼에서 질문을 골라 주세요");
+    expect(html).toContain("인증 관련 자료 찾기");
+    expect(html).toContain("복구 관련 자료 찾기");
+    expect(html).toContain('aria-pressed="true"');
+  });
   it("uses the same step examples in live and demo, with a fixed demo classification", () => {
     for (const step of ["scope", "coverage", "destination", "confirm"] as const) expect(organizationReplyChoices(step, true)).toEqual(organizationReplyChoices(step));
     expect(organizationReplyChoices("basis", true)).toEqual(["담당 업무와 읽기 우선순위로 나눠줘"]);

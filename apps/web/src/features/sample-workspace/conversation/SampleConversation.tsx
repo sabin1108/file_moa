@@ -256,6 +256,7 @@ export function SampleConversation({ catalog, store, organizeAction, answerActio
             </>}
           </div>}
           {(mode === "organize" || prepared) && <OrganizationReplyChoices step={mode === "organize" ? preparation.conversationStep : undefined}
+          choiceLabels={mode === "find" ? { 인증: "인증 관련 자료 찾기", 복구: "복구 관련 자료 찾기" } : undefined}
           choices={mode === "organize" ? requestEdit !== null ? ["프로젝트 문서를 담당 업무와 읽기 우선순위로 정리해줘"] : organizationReplyChoices(preparation.conversationStep, prepared)
             : mode === "find" ? ["인증", "복구"] : mode === "grounded" ? ["선택한 자료 내용을 보여줘"] : ["모아로 어떤 작업을 할 수 있나요?"]}
           draft={mode === "organize" ? requestEdit ?? preparation.replyDraft : state.draft} disabled={disabled} onSelect={fill} />}

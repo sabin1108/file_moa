@@ -221,7 +221,10 @@
 .executionSettings > summary { min-height: 44px; cursor: pointer; overflow-wrap: anywhere; }
 
 .replyChoices { display: grid; gap: 8px; padding: 4px 4px 12px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
-.replyChoices > span { font-size: 13px; color: var(--muted); }
+.replyChoices > span { font-size: 14px; font-weight: 600; color: var(--text); }
 .replyChoices > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.replyChoices button { min-height: 48px; padding: 10px 14px; display: inline-flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; border-color: color-mix(in srgb, var(--text) 30%, var(--border)); }
+.choiceMark { flex: none; display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid currentColor; border-radius: 50%; }
+.replyChoices button[aria-pressed="true"] .choiceMark::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .replyChoices button[aria-pressed="true"] { background: var(--active); border-color: var(--focus); font-weight: 600; }
 .replyChoices p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
